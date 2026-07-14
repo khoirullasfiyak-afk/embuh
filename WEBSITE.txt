@@ -1,0 +1,3546 @@
+/*<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART GENERATOR FAI UNISMA MALANG - Penghitung Indikator Ketercapaian CPL</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.0.8/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.8/index.css');
+
+:root {
+  --primary: #0d6efd;
+  --success: #198754;
+  --warning: #ffc107;
+  --danger: #dc3545;
+  --info: #0dcaf0;
+  --sidebar-width: 280px;
+  --header-height: 64px;
+}
+
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0f172a;
+  --bs-body-color: #e2e8f0;
+  --sidebar-bg: #1e293b;
+  --card-bg: #1e293b;
+  --border-color: #334155;
+}
+
+[data-bs-theme="light"] {
+  --sidebar-bg: #ffffff;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+}
+
+* { font-family: 'Inter', 'Poppins', sans-serif; }
+body { overflow-x: hidden; }
+
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar-width); height: 100vh;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border-color);
+  z-index: 1000; overflow-y: auto;
+  transition: all 0.3s ease;
+}
+
+.sidebar-brand {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.sidebar-brand .brand-icon {
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 1.75rem;
+  margin: 0 auto 0.5rem;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+.sidebar-brand h6 { font-size: 0.75rem; font-weight: 700; color: var(--primary); margin: 0; }
+.sidebar-brand small { font-size: 0.65rem; color: #6c757d; }
+
+.nav-menu { padding: 0.5rem 0; }
+
+.nav-section-title {
+  padding: 0.75rem 1rem 0.25rem;
+  font-size: 0.65rem; text-transform: uppercase;
+  letter-spacing: 1px; color: #6c757d; font-weight: 700;
+}
+
+.nav-item-custom {
+  padding: 0.6rem 1rem; cursor: pointer;
+  display: flex; align-items: center; gap: 0.75rem;
+  font-size: 0.85rem; color: var(--bs-body-color);
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.nav-item-custom:hover {
+  background: rgba(13, 110, 253, 0.08);
+  border-left-color: var(--primary);
+}
+
+.nav-item-custom.active {
+  background: rgba(13, 110, 253, 0.12);
+  border-left-color: var(--primary);
+  color: var(--primary); font-weight: 600;
+}
+
+.nav-item-custom i { width: 20px; text-align: center; font-size: 0.9rem; }
+
+.main-content {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+.top-header {
+  height: var(--header-height);
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.5rem; position: sticky; top: 0; z-index: 100;
+}
+
+.content-area { padding: 1.5rem; }
+
+.kpi-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px; padding: 1.25rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kpi-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+
+.kpi-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem;
+}
+
+.kpi-value { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.kpi-label { font-size: 0.8rem; color: #6c757d; }
+
+.chart-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px; padding: 1.25rem;
+}
+
+.module-page { display: none; }
+.module-page.active { display: block; }
+
+.form-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px; padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.btn-primary-custom {
+  background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+  border: none; border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+  font-weight: 600; color: white;
+  transition: all 0.2s;
+}
+
+.btn-primary-custom:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.4);
+  color: white;
+}
+
+.status-badge {
+  padding: 0.25rem 0.75rem; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 600;
+}
+
+.status-achieved { background: #d1e7dd; color: #0f5132; }
+.status-not-achieved { background: #f8d7da; color: #842029; }
+
+.table-custom { font-size: 0.85rem; }
+
+.table-custom th {
+  background: rgba(13, 110, 253, 0.08);
+  font-weight: 600; font-size: 0.8rem;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+.ai-panel {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px; padding: 1.5rem; color: white;
+}
+
+.ai-panel .btn {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+}
+
+.ai-panel .btn:hover { background: rgba(255,255,255,0.3); color: white; }
+
+.heatmap-cell {
+  width: 100%; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 600;
+  border-radius: 4px; cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.heatmap-cell:hover { transform: scale(1.05); }
+
+.toast-container { position: fixed; top: 80px; right: 20px; z-index: 9999; }
+
+@media (max-width: 992px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.show { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+}
+
+.fade-in { animation: fadeIn 0.3s ease-in; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.spinner-ai {
+  display: inline-block; width: 20px; height: 20px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-radius: 50%; border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+.spinner-dark {
+  border: 3px solid rgba(13, 110, 253, 0.2);
+  border-top-color: #0d6efd;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.tab-custom .nav-link {
+  font-size: 0.85rem; font-weight: 500;
+  color: #6c757d; border: none; padding: 0.5rem 1rem;
+}
+
+.tab-custom .nav-link.active {
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+  background: transparent;
+}
+
+.filter-bar {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px; padding: 1rem; margin-bottom: 1rem;
+}
+
+/* AI Suggestion Styles */
+.ai-suggestion-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid #764ba2;
+  border-radius: 10px; padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  transition: all 0.25s ease;
+  position: relative; overflow: hidden;
+}
+
+.ai-suggestion-card::before {
+  content: ''; position: absolute;
+  top: 0; right: 0; width: 120px; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(118, 75, 162, 0.05));
+  pointer-events: none;
+}
+
+.ai-suggestion-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(118, 75, 162, 0.15);
+}
+
+.ai-suggestion-card.high-confidence { border-left-color: #198754; }
+.ai-suggestion-card.medium-confidence { border-left-color: #ffc107; }
+.ai-suggestion-card.low-confidence { border-left-color: #dc3545; }
+
+.confidence-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 12px;
+  font-size: 0.7rem; font-weight: 700;
+}
+
+.confidence-high { background: #d1e7dd; color: #0f5132; }
+.confidence-medium { background: #fff3cd; color: #664d03; }
+.confidence-low { background: #f8d7da; color: #842029; }
+
+.mapping-arrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  background: rgba(13, 110, 253, 0.1);
+  border-radius: 6px; font-size: 0.8rem;
+  font-weight: 600; color: var(--primary);
+}
+
+.reason-chip {
+  display: inline-block; padding: 2px 8px; margin: 2px;
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea; border-radius: 10px;
+  font-size: 0.7rem; font-weight: 500;
+}
+
+.ai-header-panel {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px; padding: 1.25rem 1.5rem;
+  color: white; margin-bottom: 1rem;
+  position: relative; overflow: hidden;
+}
+
+.ai-header-panel::before {
+  content: ''; position: absolute;
+  top: -50%; right: -20%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1), transparent);
+  border-radius: 50%;
+}
+
+.ai-header-panel .content { position: relative; z-index: 1; }
+
+.bloom-tag {
+  display: inline-block; padding: 2px 8px;
+  background: rgba(255, 193, 7, 0.15);
+  color: #997404; border-radius: 8px;
+  font-size: 0.7rem; font-weight: 600;
+  margin-left: 4px;
+}
+
+.category-tag {
+  display: inline-block; padding: 2px 8px;
+  border-radius: 8px; font-size: 0.7rem; font-weight: 600;
+}
+
+.cat-sikap { background: #f8d7da; color: #842029; }
+.cat-pengetahuan { background: #cff4fc; color: #055160; }
+.cat-ku { background: #d1e7dd; color: #0f5132; }
+.cat-kk { background: #e2d9f3; color: #432874; }
+
+/* Bloom Taxonomy Level Colors */
+.bloom-c1 { background: #e3f2fd; color: #1565c0; }
+.bloom-c2 { background: #e8f5e9; color: #2e7d32; }
+.bloom-c3 { background: #fff3e0; color: #e65100; }
+.bloom-c4 { background: #fce4ec; color: #c2185b; }
+.bloom-c5 { background: #f3e5f5; color: #6a1b9a; }
+.bloom-c6 { background: #fff8e1; color: #f57f17; }
+
+.bloom-level-badge {
+  display: inline-block; padding: 3px 10px;
+  border-radius: 12px; font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* Inline AI Button for Description Fields */
+.btn-ai-inline {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none; color: white;
+  padding: 0.375rem 0.75rem;
+  border-radius: 8px; font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-ai-inline:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(118, 75, 162, 0.4);
+  color: white;
+}
+
+.btn-ai-inline:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Upload Area */
+.upload-area {
+  border: 2px dashed var(--border-color);
+  border-radius: 12px; padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: var(--card-bg);
+  cursor: pointer;
+}
+
+.upload-area:hover, .upload-area.dragover {
+  border-color: var(--primary);
+  background: rgba(13, 110, 253, 0.05);
+}
+
+.upload-area i {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.upload-area .upload-text {
+  font-weight: 600;
+  color: var(--bs-body-color);
+  margin-bottom: 0.25rem;
+}
+
+.upload-area .upload-subtext {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+/* Preview Table */
+.preview-table {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.preview-table table { margin-bottom: 0; }
+
+.preview-row-valid { background: rgba(25, 135, 84, 0.05); }
+.preview-row-invalid { background: rgba(220, 53, 69, 0.05); }
+
+.status-icon {
+  display: inline-flex;
+  width: 22px; height: 22px;
+  align-items: center; justify-content: center;
+  border-radius: 50%;
+  font-size: 0.7rem;
+}
+
+.status-icon.valid { background: #d1e7dd; color: #0f5132; }
+.status-icon.invalid { background: #f8d7da; color: #842029; }
+.status-icon.warning { background: #fff3cd; color: #664d03; }
+
+/* Bobot Suggestion Card */
+.bobot-suggestion-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: all 0.2s;
+}
+
+.bobot-suggestion-item:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.bobot-suggestion-item.approved {
+  border-left: 4px solid #198754;
+  background: rgba(25, 135, 84, 0.05);
+}
+
+.bobot-suggestion-item.rejected {
+  border-left: 4px solid #dc3545;
+  background: rgba(220, 53, 69, 0.05);
+  opacity: 0.6;
+}
+
+.bobot-suggestion-item.pending {
+  border-left: 4px solid #ffc107;
+}
+
+.bobot-bar {
+  height: 6px;
+  background: var(--border-color);
+  border-radius: 3px;
+  overflow: hidden;
+  flex: 1;
+  max-width: 150px;
+}
+
+.bobot-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0d6efd, #6610f2);
+  transition: width 0.3s;
+}
+
+/* Template Download Link */
+.template-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(13, 110, 253, 0.1);
+  border-radius: 8px;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.template-link:hover {
+  background: rgba(13, 110, 253, 0.2);
+  color: var(--primary);
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <h6>SMART GENERATOR</h6>
+    <small>FAI UNISMA MALANG</small>
+    <small class="d-block mt-1">Penghitung Indikator Ketercapaian CPL</small>
+  </div>
+  
+  <div class="nav-menu">
+    <div class="nav-section-title">Dashboard</div>
+    <div class="nav-item-custom active" onclick="showModule('dashboard', this)"><i class="fas fa-tachometer-alt"></i> Dashboard CPL</div>
+    
+    <div class="nav-section-title">Data Master</div>
+    <div class="nav-item-custom" onclick="showModule('tahun-akademik', this)"><i class="fas fa-calendar-alt"></i> Tahun Akademik</div>
+    <div class="nav-item-custom" onclick="showModule('semester', this)"><i class="fas fa-book-open"></i> Semester</div>
+    <div class="nav-item-custom" onclick="showModule('fakultas', this)"><i class="fas fa-university"></i> Fakultas</div>
+    <div class="nav-item-custom" onclick="showModule('prodi', this)"><i class="fas fa-graduation-cap"></i> Program Studi</div>
+    <div class="nav-item-custom" onclick="showModule('kurikulum', this)"><i class="fas fa-book"></i> Kurikulum</div>
+    <div class="nav-item-custom" onclick="showModule('mata-kuliah', this)"><i class="fas fa-chalkboard"></i> Mata Kuliah</div>
+    <div class="nav-item-custom" onclick="showModule('dosen', this)"><i class="fas fa-user-tie"></i> Dosen Pengampu</div>
+    <div class="nav-item-custom" onclick="showModule('kelas', this)"><i class="fas fa-users"></i> Kelas</div>
+    <div class="nav-item-custom" onclick="showModule('mahasiswa', this)"><i class="fas fa-user-graduate"></i> Mahasiswa</div>
+    
+    <div class="nav-section-title">OBE & CPL</div>
+    <div class="nav-item-custom" onclick="showModule('cpl', this)"><i class="fas fa-bullseye"></i> CPL</div>
+    <div class="nav-item-custom" onclick="showModule('cpmk', this)"><i class="fas fa-crosshairs"></i> CPMK</div>
+    <div class="nav-item-custom" onclick="showModule('pemetaan', this)"><i class="fas fa-project-diagram"></i> Pemetaan CPL→CPMK</div>
+    <div class="nav-item-custom" onclick="showModule('bobot-cpmk', this)"><i class="fas fa-weight-hanging"></i> Bobot CPMK</div>
+    <div class="nav-item-custom" onclick="showModule('sub-cpmk', this)"><i class="fas fa-layer-group"></i> Sub CPMK</div>
+    <div class="nav-item-custom" onclick="showModule('instrumen', this)"><i class="fas fa-clipboard-list"></i> Instrumen Penilaian</div>
+    <div class="nav-item-custom" onclick="showModule('bobot-instrumen', this)"><i class="fas fa-percentage"></i> Bobot Instrumen</div>
+    <div class="nav-item-custom" onclick="showModule('nilai', this)"><i class="fas fa-star"></i> Nilai Mahasiswa</div>
+    
+    <div class="nav-section-title">Perhitungan & Laporan</div>
+    <div class="nav-item-custom" onclick="showModule('perhitungan', this)"><i class="fas fa-calculator"></i> Perhitungan OBE</div>
+    <div class="nav-item-custom" onclick="showModule('target', this)"><i class="fas fa-flag-checkered"></i> Target CPL</div>
+    <div class="nav-item-custom" onclick="showModule('rekap', this)"><i class="fas fa-file-alt"></i> Rekap Laporan</div>
+    <div class="nav-item-custom" onclick="showModule('ai', this)"><i class="fas fa-robot"></i> AI Recommendations</div>
+    <div class="nav-item-custom" onclick="showModule('database', this)"><i class="fas fa-database"></i> Database & ERD</div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<div class="main-content">
+  <header class="top-header">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-outline-secondary d-lg-none" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div>
+        <h5 class="mb-0" id="pageTitle">Dashboard CPL</h5>
+        <small class="text-muted" id="pageSubtitle">Outcome Based Education - FAI UNISMA Malang</small>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-sm btn-outline-primary" onclick="loadSampleData()"><i class="fas fa-database"></i> Load Sample</button>
+      <button class="btn btn-sm btn-outline-secondary" onclick="toggleTheme()"><i class="fas fa-moon" id="themeIcon"></i></button>
+      <div class="dropdown">
+        <button class="btn btn-sm btn-outline-success dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-download"></i> Export</button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" onclick="exportData('excel')"><i class="fas fa-file-excel text-success"></i> Excel</a></li>
+          <li><a class="dropdown-item" onclick="exportData('pdf')"><i class="fas fa-file-pdf text-danger"></i> PDF</a></li>
+          <li><a class="dropdown-item" onclick="exportData('csv')"><i class="fas fa-file-csv text-primary"></i> CSV</a></li>
+          <li><a class="dropdown-item" onclick="exportData('word')"><i class="fas fa-file-word text-primary"></i> Word</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="content-area">
+    
+    <!-- DASHBOARD -->
+    <div class="module-page active" id="mod-dashboard">
+      <div class="fade-in">
+        <div class="row g-3 mb-4">
+          <div class="col-md-3 col-sm-6"><div class="kpi-card"><div class="d-flex align-items-center gap-3"><div class="kpi-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-user-graduate"></i></div><div><div class="kpi-value" id="kpi-mahasiswa">0</div><div class="kpi-label">Jumlah Mahasiswa</div></div></div></div></div>
+          <div class="col-md-3 col-sm-6"><div class="kpi-card"><div class="d-flex align-items-center gap-3"><div class="kpi-icon bg-success bg-opacity-10 text-success"><i class="fas fa-chalkboard"></i></div><div><div class="kpi-value" id="kpi-matkul">0</div><div class="kpi-label">Jumlah Mata Kuliah</div></div></div></div></div>
+          <div class="col-md-3 col-sm-6"><div class="kpi-card"><div class="d-flex align-items-center gap-3"><div class="kpi-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-bullseye"></i></div><div><div class="kpi-value" id="kpi-cpl">0</div><div class="kpi-label">Jumlah CPL</div></div></div></div></div>
+          <div class="col-md-3 col-sm-6"><div class="kpi-card"><div class="d-flex align-items-center gap-3"><div class="kpi-icon bg-info bg-opacity-10 text-info"><i class="fas fa-crosshairs"></i></div><div><div class="kpi-value" id="kpi-cpmk">0</div><div class="kpi-label">Jumlah CPMK</div></div></div></div></div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-4"><div class="kpi-card border-success"><div class="d-flex justify-content-between align-items-center"><div><div class="kpi-label">CPL Tercapai</div><div class="kpi-value text-success" id="kpi-tercapai">0%</div></div><i class="fas fa-check-circle fa-2x text-success opacity-50"></i></div></div></div>
+          <div class="col-md-4"><div class="kpi-card border-danger"><div class="d-flex justify-content-between align-items-center"><div><div class="kpi-label">CPL Belum Tercapai</div><div class="kpi-value text-danger" id="kpi-belum">0%</div></div><i class="fas fa-times-circle fa-2x text-danger opacity-50"></i></div></div></div>
+          <div class="col-md-4"><div class="kpi-card border-primary"><div class="d-flex justify-content-between align-items-center"><div><div class="kpi-label">Rata-rata Ketercapaian</div><div class="kpi-value text-primary" id="kpi-rerata">0%</div></div><i class="fas fa-chart-line fa-2x text-primary opacity-50"></i></div></div></div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="row g-2 align-items-end">
+            <div class="col-md-2"><label class="form-label small fw-bold">Semester</label><select class="form-select form-select-sm" id="filterSemester"><option value="">Semua</option></select></div>
+            <div class="col-md-2"><label class="form-label small fw-bold">Angkatan</label><select class="form-select form-select-sm" id="filterAngkatan"><option value="">Semua</option></select></div>
+            <div class="col-md-2"><label class="form-label small fw-bold">Kelas</label><select class="form-select form-select-sm" id="filterKelas"><option value="">Semua</option></select></div>
+            <div class="col-md-2"><label class="form-label small fw-bold">Dosen</label><select class="form-select form-select-sm" id="filterDosen"><option value="">Semua</option></select></div>
+            <div class="col-md-2"><label class="form-label small fw-bold">Mata Kuliah</label><select class="form-select form-select-sm" id="filterMatkul"><option value="">Semua</option></select></div>
+            <div class="col-md-2"><label class="form-label small fw-bold">Prodi</label><select class="form-select form-select-sm" id="filterProdi"><option value="">Semua</option></select></div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-6"><div class="chart-card"><h6 class="fw-bold mb-3"><i class="fas fa-chart-radar text-primary"></i> Radar Ketercapaian CPL</h6><canvas id="radarChart" height="280"></canvas></div></div>
+          <div class="col-lg-6"><div class="chart-card"><h6 class="fw-bold mb-3"><i class="fas fa-chart-bar text-success"></i> Batang Ketercapaian CPL</h6><canvas id="barChart" height="280"></canvas></div></div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-6"><div class="chart-card"><h6 class="fw-bold mb-3"><i class="fas fa-chart-line text-warning"></i> Tren Semester</h6><canvas id="trendChart" height="250"></canvas></div></div>
+          <div class="col-lg-6"><div class="chart-card"><h6 class="fw-bold mb-3"><i class="fas fa-th text-info"></i> Heatmap CPL per Mata Kuliah</h6><div id="heatmapContainer" class="overflow-auto" style="max-height: 300px;"></div></div></div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-lg-6"><div class="chart-card"><h6 class="fw-bold mb-3 text-success"><i class="fas fa-trophy"></i> Top 5 CPL Terbaik</h6><div id="top5Best"></div></div></div>
+          <div class="col-lg-6"><div class="chart-card"><h6 class="fw-bold mb-3 text-danger"><i class="fas fa-exclamation-triangle"></i> Top 5 CPL Terendah</h6><div id="top5Worst"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAHUN AKADEMIK -->
+    <div class="module-page" id="mod-tahun-akademik">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-calendar-alt text-primary"></i> Input Tahun Akademik</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-4"><label class="form-label">Tahun Akademik</label><input type="text" class="form-control" id="taTahun" placeholder="2024/2025"></div>
+          <div class="col-md-4"><label class="form-label">Status</label><select class="form-select" id="taStatus"><option value="Aktif">Aktif</option><option value="Tidak Aktif">Tidak Aktif</option></select></div>
+          <div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addTahunAkademik()"><i class="fas fa-plus"></i> Tambah</button></div>
+        </div>
+        <table class="table table-custom table-hover"><thead><tr><th>No</th><th>Tahun Akademik</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tblTahunAkademik"></tbody></table>
+      </div>
+    </div>
+
+    <!-- SEMESTER -->
+    <div class="module-page" id="mod-semester">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-book-open text-primary"></i> Input Semester</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-3"><label class="form-label">Semester Ke-</label><input type="number" class="form-control" id="semKe" min="1" max="8"></div>
+          <div class="col-md-3"><label class="form-label">Nama Semester</label><input type="text" class="form-control" id="semNama" placeholder="Ganjil/Genap"></div>
+          <div class="col-md-3"><label class="form-label">Tahun Akademik</label><select class="form-select" id="semTA"></select></div>
+          <div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addSemester()"><i class="fas fa-plus"></i> Tambah</button></div>
+        </div>
+        <table class="table table-custom table-hover"><thead><tr><th>No</th><th>Semester</th><th>Nama</th><th>Tahun Akademik</th><th>Aksi</th></tr></thead><tbody id="tblSemester"></tbody></table>
+      </div>
+    </div>
+
+    <!-- FAKULTAS -->
+    <div class="module-page" id="mod-fakultas">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-university text-primary"></i> Input Fakultas</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-5"><label class="form-label">Kode Fakultas</label><input type="text" class="form-control" id="fakKode" placeholder="FAI"></div>
+          <div class="col-md-5"><label class="form-label">Nama Fakultas</label><input type="text" class="form-control" id="fakNama"></div>
+          <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addFakultas()"><i class="fas fa-plus"></i> Tambah</button></div>
+        </div>
+        <table class="table table-custom table-hover"><thead><tr><th>No</th><th>Kode</th><th>Nama Fakultas</th><th>Aksi</th></tr></thead><tbody id="tblFakultas"></tbody></table>
+      </div>
+    </div>
+
+    <!-- PRODI -->
+    <div class="module-page" id="mod-prodi">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-graduation-cap text-primary"></i> Input Program Studi</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-3"><label class="form-label">Kode Prodi</label><input type="text" class="form-control" id="prodiKode"></div>
+          <div class="col-md-4"><label class="form-label">Nama Prodi</label><input type="text" class="form-control" id="prodiNama"></div>
+          <div class="col-md-3"><label class="form-label">Fakultas</label><select class="form-select" id="prodiFakultas"></select></div>
+          <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addProdi()"><i class="fas fa-plus"></i> Tambah</button></div>
+        </div>
+        <table class="table table-custom table-hover"><thead><tr><th>No</th><th>Kode</th><th>Nama Prodi</th><th>Fakultas</th><th>Aksi</th></tr></thead><tbody id="tblProdi"></tbody></table>
+      </div>
+    </div>
+
+    <!-- KURIKULUM -->
+    <div class="module-page" id="mod-kurikulum">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-book text-primary"></i> Input Kurikulum</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-3"><label class="form-label">Tahun</label><input type="text" class="form-control" id="kurTahun"></div>
+          <div class="col-md-3"><label class="form-label">Nama</label><input type="text" class="form-control" id="kurNama"></div>
+          <div class="col-md-3"><label class="form-label">Prodi</label><select class="form-select" id="kurProdi"></select></div>
+          <div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addKurikulum()"><i class="fas fa-plus"></i> Tambah</button></div>
+        </div>
+        <table class="table table-custom table-hover"><thead><tr><th>No</th><th>Tahun</th><th>Nama</th><th>Prodi</th><th>Aksi</th></tr></thead><tbody id="tblKurikulum"></tbody></table>
+      </div>
+    </div>
+
+    <!-- MATA KULIAH -->
+    <div class="module-page" id="mod-mata-kuliah">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-chalkboard text-primary"></i> Input Mata Kuliah</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-2"><label class="form-label">Kode</label><input type="text" class="form-control" id="mkKode"></div>
+          <div class="col-md-4"><label class="form-label">Nama</label><input type="text" class="form-control" id="mkNama"></div>
+          <div class="col-md-2"><label class="form-label">SKS</label><input type="number" class="form-control" id="mkSks" min="1" max="6"></div>
+          <div class="col-md-2"><label class="form-label">Semester</label><input type="number" class="form-control" id="mkSem" min="1" max="8"></div>
+          <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addMataKuliah()"><i class="fas fa-plus"></i> Tambah</button></div>
+        </div>
+        <table class="table table-custom table-hover"><thead><tr><th>No</th><th>Kode</th><th>Nama</th><th>SKS</th><th>Sem</th><th>Aksi</th></tr></thead><tbody id="tblMataKuliah"></tbody></table>
+      </div>
+    </div>
+
+    <!-- DOSEN -->
+    <div class="module-page" id="mod-dosen">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-user-tie text-primary"></i> Input Dosen</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-3"><label class="form-label">NIDN</label><input type="text" class="form-control" id="dosNidn"></div>
+          <div class="col-md-4"><label class="form-label">Nama</label><input type="text" class="form-control" id="dosNama"></div>
+          <div class="col-md-3"><label class="form-label">Prodi</label><select class="form-select" id="dosProdi"></select></div>
+          <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addDosen()"><i class="fas fa-plus"></i> Tambah</button></div>
+        </div>
+        <table class="table table-custom table-hover"><thead><tr><th>No</th><th>NIDN</th><th>Nama</th><th>Prodi</th><th>Aksi</th></tr></thead><tbody id="tblDosen"></tbody></table>
+      </div>
+    </div>
+
+    <!-- KELAS -->
+    <div class="module-page" id="mod-kelas">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-users text-primary"></i> Input Kelas</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-3"><label class="form-label">Nama Kelas</label><input type="text" class="form-control" id="kelNama"></div>
+          <div class="col-md-3"><label class="form-label">Mata Kuliah</label><select class="form-select" id="kelMatkul"></select></div>
+          <div class="col-md-3"><label class="form-label">Dosen</label><select class="form-select" id="kelDosen"></select></div>
+          <div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addKelas()"><i class="fas fa-plus"></i> Tambah</button></div>
+        </div>
+        <table class="table table-custom table-hover"><thead><tr><th>No</th><th>Kelas</th><th>Mata Kuliah</th><th>Dosen</th><th>Aksi</th></tr></thead><tbody id="tblKelas"></tbody></table>
+      </div>
+    </div>
+
+    <!-- MAHASISWA -->
+    <div class="module-page" id="mod-mahasiswa">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-user-graduate text-primary"></i> Input Mahasiswa</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-2"><label class="form-label">NIM</label><input type="text" class="form-control" id="mhsNim"></div>
+          <div class="col-md-4"><label class="form-label">Nama</label><input type="text" class="form-control" id="mhsNama"></div>
+          <div class="col-md-2"><label class="form-label">Angkatan</label><input type="text" class="form-control" id="mhsAngkatan"></div>
+          <div class="col-md-2"><label class="form-label">Kelas</label><select class="form-select" id="mhsKelas"></select></div>
+          <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addMahasiswa()"><i class="fas fa-plus"></i> Tambah</button></div>
+        </div>
+        <table class="table table-custom table-hover"><thead><tr><th>No</th><th>NIM</th><th>Nama</th><th>Angkatan</th><th>Kelas</th><th>Aksi</th></tr></thead><tbody id="tblMahasiswa"></tbody></table>
+      </div>
+    </div>
+
+    <!-- CPL -->
+    <div class="module-page" id="mod-cpl">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-bullseye text-primary"></i> Input CPL</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-2"><label class="form-label">Kode</label><input type="text" class="form-control" id="cplKode"></div>
+          <div class="col-md-5"><label class="form-label">Deskripsi</label><input type="text" class="form-control" id="cplDeskripsi"></div>
+          <div class="col-md-2"><label class="form-label">Kategori</label>
+            <select class="form-select" id="cplKategori">
+              <option value="Sikap">Sikap</option><option value="Pengetahuan">Pengetahuan</option>
+              <option value="Keterampilan Umum">Keterampilan Umum</option><option value="Keterampilan Khusus">Keterampilan Khusus</option>
+            </select></div>
+          <div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addCPL()"><i class="fas fa-plus"></i> Tambah</button></div>
+        </div>
+        <table class="table table-custom table-hover"><thead><tr><th>No</th><th>Kode</th><th>Deskripsi</th><th>Kategori</th><th>Aksi</th></tr></thead><tbody id="tblCPL"></tbody></table>
+      </div>
+    </div>
+
+    <!-- CPMK WITH AI SUGGESTION -->
+    <div class="module-page" id="mod-cpmk">
+      <div class="fade-in">
+        <div class="form-card">
+          <h6 class="fw-bold mb-3"><i class="fas fa-crosshairs text-primary"></i> Input Capaian Pembelajaran Mata Kuliah (CPMK)</h6>
+          
+          <!-- AI Suggestion Panel for CPMK -->
+          <div class="ai-header-panel">
+            <div class="content d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <h6 class="mb-1"><i class="fas fa-robot"></i> Saran AI: Generate CPMK dengan KKO Taksonomi Bloom</h6>
+                <small class="opacity-75">AI akan menganalisis CPL dan Mata Kuliah, lalu menyarankan CPMK dengan Kata Kerja Operasional yang sesuai</small>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-light" onclick="generateCpmkSuggestion()">
+                  <i class="fas fa-magic"></i> Generate Saran AI
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI CPMK Results -->
+          <div id="aiCpmkResults"></div>
+
+          <hr class="my-3" id="cpmkDivider" style="display:none;">
+
+          <!-- Manual Input Form -->
+          <h6 class="fw-bold mb-3"><i class="fas fa-edit text-success"></i> Input CPMK Manual</h6>
+          <div class="row g-3 mb-3">
+            <div class="col-md-2"><label class="form-label">Kode CPMK</label><input type="text" class="form-control" id="cpmkKode" placeholder="CPMK-01"></div>
+            <div class="col-md-4"><label class="form-label">Deskripsi CPMK</label><input type="text" class="form-control" id="cpmkDeskripsi"></div>
+            <div class="col-md-3"><label class="form-label">Mata Kuliah</label><select class="form-select" id="cpmkMatkul"></select></div>
+            <div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addCPMK()"><i class="fas fa-plus"></i> Tambah</button></div>
+          </div>
+          
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="fw-bold mb-0"><i class="fas fa-list text-success"></i> Daftar CPMK</h6>
+            <span class="badge bg-primary" id="cpmkCount">0 CPMK</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-custom table-hover">
+              <thead><tr><th>No</th><th>Kode</th><th>Deskripsi</th><th>Mata Kuliah</th><th>Level Bloom</th><th>Sumber</th><th>Aksi</th></tr></thead>
+              <tbody id="tblCPMK"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PEMETAAN -->
+    <div class="module-page" id="mod-pemetaan">
+      <div class="fade-in">
+        <div class="form-card">
+          <h6 class="fw-bold mb-3"><i class="fas fa-project-diagram text-primary"></i> Pemetaan CPL ke CPMK</h6>
+          
+          <div class="row g-3 mb-3">
+            <div class="col-md-4"><label class="form-label">CPL</label><select class="form-select" id="mapCpl"></select></div>
+            <div class="col-md-4"><label class="form-label">CPMK</label><select class="form-select" id="mapCpmk"></select></div>
+            <div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addPemetaan()"><i class="fas fa-plus"></i> Tambah Manual</button></div>
+          </div>
+
+          <div class="ai-header-panel">
+            <div class="content d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <h6 class="mb-1"><i class="fas fa-robot"></i> Saran Pemetaan dari AI</h6>
+                <small class="opacity-75">AI akan menganalisis CPL dan CPMK berdasarkan kesesuaian deskripsi, kategori, dan Taksonomi Bloom</small>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-light" onclick="generateMappingSuggestion()"><i class="fas fa-magic"></i> Generate Saran AI</button>
+                <button class="btn btn-outline-light btn-sm" onclick="clearMappingSuggestion()"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="aiMappingResults"></div>
+
+          <hr class="my-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="fw-bold mb-0"><i class="fas fa-list text-success"></i> Daftar Pemetaan Aktif</h6>
+            <span class="badge bg-primary" id="pemetaanCount">0 pemetaan</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-custom table-hover">
+              <thead><tr><th>No</th><th>CPL</th><th>Deskripsi CPL</th><th>CPMK</th><th>Deskripsi CPMK</th><th>Mata Kuliah</th><th>Sumber</th><th>Aksi</th></tr></thead>
+              <tbody id="tblPemetaan"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOBOT CPMK WITH AI SUGGESTION -->
+    <div class="module-page" id="mod-bobot-cpmk">
+      <div class="fade-in">
+        <div class="form-card">
+          <h6 class="fw-bold mb-3"><i class="fas fa-weight-hanging text-primary"></i> Bobot CPMK per Mata Kuliah</h6>
+          <p class="text-muted small">Total bobot CPMK untuk setiap mata kuliah harus = 100%</p>
+          
+          <div class="row g-3 mb-3">
+            <div class="col-md-3"><label class="form-label">Mata Kuliah</label><select class="form-select" id="bobotCpmkMatkul" onchange="loadBobotCpmk()"></select></div>
+            <div class="col-md-3"><label class="form-label">CPMK</label><select class="form-select" id="bobotCpmkCpmk"></select></div>
+            <div class="col-md-2"><label class="form-label">Bobot (%)</label><input type="number" class="form-control" id="bobotCpmkNilai" min="0" max="100" step="0.01"></div>
+            <div class="col-md-4 d-flex align-items-end gap-2">
+              <button class="btn btn-primary-custom" onclick="addBobotCpmk()"><i class="fas fa-plus"></i> Tambah</button>
+              <button class="btn btn-ai-inline" onclick="generateBobotCpmkSuggestion()"><i class="fas fa-robot"></i> Saran AI</button>
+            </div>
+          </div>
+          
+          <div class="alert alert-info py-2 small"><strong>Total Bobot:</strong> <span id="totalBobotCpmk">0</span>% <span id="bobotCpmkStatus" class="ms-2"></span></div>
+
+          <!-- AI Bobot CPMK Suggestions -->
+          <div id="aiBobotCpmkResults"></div>
+
+          <hr class="my-3" id="bobotCpmkDivider" style="display:none;">
+          
+          <h6 class="fw-bold mb-2"><i class="fas fa-list text-success"></i> Daftar Bobot CPMK</h6>
+          <div class="table-responsive">
+            <table class="table table-custom table-hover">
+              <thead><tr><th>No</th><th>Mata Kuliah</th><th>CPMK</th><th>Bobot (%)</th><th>Sumber</th><th>Aksi</th></tr></thead>
+              <tbody id="tblBobotCpmk"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB CPMK WITH AI DESCRIPTION -->
+    <div class="module-page" id="mod-sub-cpmk">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-layer-group text-primary"></i> Input Sub CPMK</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-3"><label class="form-label">CPMK Induk</label><select class="form-select" id="subCpmkCpmk" onchange="updateSubCpmkAiContext()"></select></div>
+          <div class="col-md-2"><label class="form-label">Kode Sub</label><input type="text" class="form-control" id="subCpmkKode" placeholder="SCPMK-01"></div>
+          <div class="col-md-5">
+            <label class="form-label">
+              Deskripsi Sub CPMK 
+              <button class="btn btn-ai-inline btn-sm float-end" onclick="generateSubCpmkDescription()" id="btnGenSubCpmk">
+                <i class="fas fa-robot"></i> Generate AI
+              </button>
+            </label>
+            <input type="text" class="form-control" id="subCpmkDeskripsi" placeholder="Klik 'Generate AI' untuk saran deskripsi...">
+            <div id="subCpmkAiSuggestions" class="mt-2"></div>
+          </div>
+          <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addSubCpmk()"><i class="fas fa-plus"></i> Tambah</button></div>
+        </div>
+        <table class="table table-custom table-hover">
+          <thead><tr><th>No</th><th>Kode</th><th>Deskripsi</th><th>CPMK Induk</th><th>Sumber</th><th>Aksi</th></tr></thead>
+          <tbody id="tblSubCpmk"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INSTRUMEN -->
+    <div class="module-page" id="mod-instrumen">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-clipboard-list text-primary"></i> Input Instrumen Penilaian</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-3"><label class="form-label">Kode</label><input type="text" class="form-control" id="insKode"></div>
+          <div class="col-md-4"><label class="form-label">Nama Instrumen</label><input type="text" class="form-control" id="insNama" placeholder="UTS, UAS, Tugas, Kuis"></div>
+          <div class="col-md-3"><label class="form-label">Sub CPMK</label><select class="form-select" id="insSubCpmk"></select></div>
+          <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addInstrumen()"><i class="fas fa-plus"></i> Tambah</button></div>
+        </div>
+        <table class="table table-custom table-hover"><thead><tr><th>No</th><th>Kode</th><th>Nama</th><th>Sub CPMK</th><th>Aksi</th></tr></thead><tbody id="tblInstrumen"></tbody></table>
+      </div>
+    </div>
+
+    <!-- BOBOT INSTRUMEN WITH AI SUGGESTION -->
+    <div class="module-page" id="mod-bobot-instrumen">
+      <div class="fade-in">
+        <div class="form-card">
+          <h6 class="fw-bold mb-3"><i class="fas fa-percentage text-primary"></i> Bobot Instrumen Penilaian</h6>
+          <div class="row g-3 mb-3">
+            <div class="col-md-3"><label class="form-label">Instrumen</label><select class="form-select" id="bobotInsInstrumen"></select></div>
+            <div class="col-md-2"><label class="form-label">Bobot (%)</label><input type="number" class="form-control" id="bobotInsNilai" min="0" max="100" step="0.01"></div>
+            <div class="col-md-7 d-flex align-items-end gap-2">
+              <button class="btn btn-primary-custom" onclick="addBobotInstrumen()"><i class="fas fa-plus"></i> Tambah</button>
+              <button class="btn btn-ai-inline" onclick="generateBobotInsSuggestion()"><i class="fas fa-robot"></i> Saran AI</button>
+            </div>
+          </div>
+          <div class="alert alert-info py-2 small"><strong>Total Bobot Instrumen:</strong> <span id="totalBobotIns">0</span>%</div>
+
+          <!-- AI Bobot Instrumen Suggestions -->
+          <div id="aiBobotInsResults"></div>
+
+          <hr class="my-3" id="bobotInsDivider" style="display:none;">
+          
+          <h6 class="fw-bold mb-2"><i class="fas fa-list text-success"></i> Daftar Bobot Instrumen</h6>
+          <table class="table table-custom table-hover">
+            <thead><tr><th>No</th><th>Instrumen</th><th>Bobot (%)</th><th>Sumber</th><th>Aksi</th></tr></thead>
+            <tbody id="tblBobotInstrumen"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- NILAI WITH UPLOAD -->
+    <div class="module-page" id="mod-nilai">
+      <div class="fade-in">
+        <ul class="nav nav-tabs tab-custom mb-3">
+          <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tabInputManual">Input Manual</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabUploadFile"><i class="fas fa-upload"></i> Upload File</a></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="tabInputManual">
+            <div class="form-card">
+              <h6 class="fw-bold mb-3"><i class="fas fa-star text-primary"></i> Input Nilai Mahasiswa (Manual)</h6>
+              <div class="row g-3 mb-3">
+                <div class="col-md-3"><label class="form-label">Mahasiswa</label><select class="form-select" id="nilaiMhs"></select></div>
+                <div class="col-md-3"><label class="form-label">Instrumen</label><select class="form-select" id="nilaiIns"></select></div>
+                <div class="col-md-2"><label class="form-label">Nilai (0-100)</label><input type="number" class="form-control" id="nilaiNilai" min="0" max="100" step="0.01"></div>
+                <div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addNilai()"><i class="fas fa-plus"></i> Simpan Nilai</button></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- UPLOAD FILE TAB -->
+          <div class="tab-pane fade" id="tabUploadFile">
+            <div class="form-card">
+              <h6 class="fw-bold mb-3"><i class="fas fa-file-upload text-primary"></i> Upload File Nilai Mahasiswa</h6>
+              
+              <!-- Template Download -->
+              <div class="alert alert-light border mb-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <strong><i class="fas fa-info-circle text-primary"></i> Format Template:</strong>
+                    <div class="small text-muted mt-1">
+                      File harus memiliki kolom: <code>NPM</code>, <code>Nama Mahasiswa</code>, <code>Instrumen</code>, <code>Nilai</code>
+                    </div>
+                  </div>
+                  <button class="template-link" onclick="downloadTemplate()">
+                    <i class="fas fa-download"></i> Download Template
+                  </button>
+                </div>
+              </div>
+
+              <!-- Upload Area -->
+              <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <div class="upload-text">Klik atau Drag & Drop File di sini</div>
+                <div class="upload-subtext">Format yang didukung: CSV, Excel (.xlsx, .xls)</div>
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display:none" onchange="handleFileUpload(event)">
+              </div>
+
+              <!-- Upload Progress -->
+              <div id="uploadProgress" style="display:none;" class="mt-3">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                  <strong>Memproses file...</strong>
+                </div>
+                <div class="progress" style="height: 6px;">
+                  <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+                </div>
+              </div>
+
+              <!-- Preview Results -->
+              <div id="uploadPreview" style="display:none;" class="mt-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h6 class="fw-bold mb-0"><i class="fas fa-eye text-info"></i> Preview Data</h6>
+                  <div class="d-flex gap-2 align-items-center">
+                    <span class="badge bg-success" id="previewValidCount">0 valid</span>
+                    <span class="badge bg-danger" id="previewInvalidCount">0 invalid</span>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="clearUpload()">
+                      <i class="fas fa-times"></i> Batal
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="preview-table">
+                  <table class="table table-sm table-hover mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th style="width:40px">Status</th>
+                        <th>Baris</th>
+                        <th>NPM</th>
+                        <th>Nama Mahasiswa</th>
+                        <th>Instrumen</th>
+                        <th>Nilai</th>
+                        <th>Keterangan</th>
+                      </tr>
+                    </thead>
+                    <tbody id="previewTableBody"></tbody>
+                  </table>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-3 p-3 bg-light rounded">
+                  <div>
+                    <strong>Total:</strong> <span id="previewTotal">0</span> baris |
+                    <strong>Valid:</strong> <span id="previewValid" class="text-success">0</span> |
+                    <strong>Invalid:</strong> <span id="previewInvalid" class="text-danger">0</span>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-danger" onclick="clearUpload()"><i class="fas fa-times"></i> Batal</button>
+                    <button class="btn btn-success" onclick="confirmUpload()" id="btnConfirmUpload">
+                      <i class="fas fa-check"></i> Import Data Valid
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Existing Nilai Table -->
+        <div class="form-card mt-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="fw-bold mb-0"><i class="fas fa-list text-success"></i> Daftar Nilai Mahasiswa</h6>
+            <span class="badge bg-primary" id="nilaiCount">0 nilai</span>
+          </div>
+          <table class="table table-custom table-hover">
+            <thead><tr><th>No</th><th>Mahasiswa</th><th>Instrumen</th><th>Nilai</th><th>Aksi</th></tr></thead>
+            <tbody id="tblNilai"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERHITUNGAN -->
+    <div class="module-page" id="mod-perhitungan">
+      <div class="fade-in">
+        <div class="form-card mb-3">
+          <h6 class="fw-bold mb-3"><i class="fas fa-calculator text-primary"></i> Mesin Perhitungan OBE</h6>
+          <button class="btn btn-primary-custom me-2" onclick="hitungOBE()"><i class="fas fa-cogs"></i> Jalankan Perhitungan</button>
+          <button class="btn btn-outline-success" onclick="showModule('dashboard', document.querySelector('.nav-item-custom'))"><i class="fas fa-chart-bar"></i> Lihat Dashboard</button>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-4"><div class="form-card border-primary"><h6 class="fw-bold text-primary">Rumus 1: Nilai CPMK</h6><div class="bg-light p-3 rounded text-center"><small>Nilai CPMK =</small><br><strong>Σ (Nilai Instrumen × Bobot Instrumen) / Σ Bobot Instrumen</strong></div></div></div>
+          <div class="col-md-4"><div class="form-card border-success"><h6 class="fw-bold text-success">Rumus 2: IK</h6><div class="bg-light p-3 rounded text-center"><small>IK =</small><br><strong>Σ (Nilai CPMK × Bobot CPMK) / Σ Bobot CPMK</strong></div></div></div>
+          <div class="col-md-4"><div class="form-card border-warning"><h6 class="fw-bold text-warning">Rumus 3: Nilai CPL</h6><div class="bg-light p-3 rounded text-center"><small>Nilai CPL =</small><br><strong>Rerata seluruh IK</strong></div></div></div>
+        </div>
+        <div class="form-card">
+          <h6 class="fw-bold mb-3"><i class="fas fa-table text-success"></i> Hasil Perhitungan</h6>
+          <ul class="nav nav-tabs tab-custom mb-3">
+            <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tabNilaiCpmk">Nilai CPMK</a></li>
+            <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabNilaiIk">Indikator Ketercapaian</a></li>
+            <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabNilaiCpl">Nilai CPL</a></li>
+            <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabSimulasi">Simulasi</a></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tabNilaiCpmk"><table class="table table-custom table-hover"><thead><tr><th>Mahasiswa</th><th>CPMK</th><th>Nilai CPMK</th><th>Status</th></tr></thead><tbody id="tblHasilCpmk"></tbody></table></div>
+            <div class="tab-pane fade" id="tabNilaiIk"><table class="table table-custom table-hover"><thead><tr><th>Mahasiswa</th><th>Mata Kuliah</th><th>IK</th><th>Status</th></tr></thead><tbody id="tblHasilIk"></tbody></table></div>
+            <div class="tab-pane fade" id="tabNilaiCpl"><table class="table table-custom table-hover"><thead><tr><th>Mahasiswa</th><th>CPL</th><th>Nilai CPL</th><th>Target</th><th>Status</th></tr></thead><tbody id="tblHasilCpl"></tbody></table></div>
+            <div class="tab-pane fade" id="tabSimulasi"><div id="simulasiContent"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TARGET -->
+    <div class="module-page" id="mod-target">
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-flag-checkered text-primary"></i> Target Ketercapaian CPL</h6>
+        <div class="row g-3 mb-3">
+          <div class="col-md-4"><label class="form-label">CPL</label><select class="form-select" id="targetCpl"></select></div>
+          <div class="col-md-3"><label class="form-label">Target (%)</label><input type="number" class="form-control" id="targetNilai" min="0" max="100" value="75"></div>
+          <div class="col-md-5 d-flex align-items-end"><button class="btn btn-primary-custom" onclick="addTarget()"><i class="fas fa-plus"></i> Set Target</button></div>
+        </div>
+        <table class="table table-custom table-hover"><thead><tr><th>No</th><th>CPL</th><th>Target (%)</th><th>Aksi</th></tr></thead><tbody id="tblTarget"></tbody></table>
+      </div>
+    </div>
+
+    <!-- REKAP -->
+    <div class="module-page" id="mod-rekap">
+      <div class="fade-in">
+        <ul class="nav nav-tabs tab-custom mb-3">
+          <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tabRekapMatkul">Per Mata Kuliah</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabRekapDosen">Per Dosen</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabRekapSemester">Per Semester</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabRekapAngkatan">Per Angkatan</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabRekapProdi">Per Prodi</a></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="tabRekapMatkul"><div class="form-card"><table class="table table-custom table-hover"><thead><tr><th>Mata Kuliah</th><th>Jumlah Mhs</th><th>Rata CPL</th><th>Tercapai</th><th>Status</th></tr></thead><tbody id="tblRekapMatkul"></tbody></table></div></div>
+          <div class="tab-pane fade" id="tabRekapDosen"><div class="form-card"><table class="table table-custom table-hover"><thead><tr><th>Dosen</th><th>Mata Kuliah</th><th>Jumlah Mhs</th><th>Rata CPL</th><th>Status</th></tr></thead><tbody id="tblRekapDosen"></tbody></table></div></div>
+          <div class="tab-pane fade" id="tabRekapSemester"><div class="form-card"><table class="table table-custom table-hover"><thead><tr><th>Semester</th><th>Jumlah MK</th><th>Rata CPL</th><th>Status</th></tr></thead><tbody id="tblRekapSemester"></tbody></table></div></div>
+          <div class="tab-pane fade" id="tabRekapAngkatan"><div class="form-card"><table class="table table-custom table-hover"><thead><tr><th>Angkatan</th><th>Jumlah Mhs</th><th>Rata CPL</th><th>Status</th></tr></thead><tbody id="tblRekapAngkatan"></tbody></table></div></div>
+          <div class="tab-pane fade" id="tabRekapProdi"><div class="form-card"><table class="table table-custom table-hover"><thead><tr><th>Program Studi</th><th>Jumlah Mhs</th><th>Rata CPL</th><th>Status</th></tr></thead><tbody id="tblRekapProdi"></tbody></table></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI -->
+    <div class="module-page" id="mod-ai">
+      <div class="fade-in">
+        <div class="ai-panel mb-4">
+          <div class="d-flex align-items-center gap-3 mb-3"><i class="fas fa-robot fa-2x"></i><div><h5 class="mb-0">AI Recommendation Engine</h5><small>Analisis otomatis berdasarkan data OBE</small></div></div>
+          <p class="mb-3">Sistem AI akan menganalisis data ketercapaian CPL dan memberikan rekomendasi perbaikan.</p>
+          <button class="btn me-2" onclick="generateAI()"><i class="fas fa-magic"></i> Generate AI Analysis</button>
+          <button class="btn" onclick="clearAI()"><i class="fas fa-trash"></i> Clear</button>
+        </div>
+        <div id="aiResults"></div>
+        <div class="form-card mt-3" id="aiManualEdit" style="display:none;">
+          <h6 class="fw-bold mb-3"><i class="fas fa-edit text-primary"></i> Edit Manual Rekomendasi</h6>
+          <textarea class="form-control" id="aiManualText" rows="6"></textarea>
+          <button class="btn btn-primary-custom mt-2" onclick="saveAIManual()"><i class="fas fa-save"></i> Simpan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATABASE -->
+    <div class="module-page" id="mod-database">
+      <div class="fade-in">
+        <div class="form-card mb-3">
+          <h6 class="fw-bold mb-3"><i class="fas fa-database text-primary"></i> Struktur Database (3NF)</h6>
+          <p class="text-muted small">Database telah dinormalisasi hingga Third Normal Form (3NF).</p>
+          <ul class="nav nav-tabs tab-custom mb-3">
+            <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tabERD">ERD Diagram</a></li>
+            <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabTables">Struktur Tabel</a></li>
+            <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tabRelasi">Relasi & Constraint</a></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tabERD">
+              <div class="bg-light p-4 rounded">
+                <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+                  <rect x="20" y="20" width="180" height="80" rx="8" fill="#0d6efd" opacity="0.1" stroke="#0d6efd" stroke-width="2"/>
+                  <text x="110" y="45" text-anchor="middle" font-weight="bold" font-size="12">Tahun_Akademik</text>
+                  <text x="30" y="65" font-size="10">PK: id_ta</text>
+                  <text x="30" y="80" font-size="10">tahun, status</text>
+                  <rect x="220" y="20" width="180" height="80" rx="8" fill="#198754" opacity="0.1" stroke="#198754" stroke-width="2"/>
+                  <text x="310" y="45" text-anchor="middle" font-weight="bold" font-size="12">Fakultas</text>
+                  <text x="230" y="65" font-size="10">PK: id_fakultas</text>
+                  <text x="230" y="80" font-size="10">kode, nama</text>
+                  <rect x="420" y="20" width="180" height="80" rx="8" fill="#ffc107" opacity="0.1" stroke="#ffc107" stroke-width="2"/>
+                  <text x="510" y="45" text-anchor="middle" font-weight="bold" font-size="12">Program_Studi</text>
+                  <text x="430" y="65" font-size="10">PK: id_prodi</text>
+                  <text x="430" y="80" font-size="10">FK: id_fakultas</text>
+                  <rect x="620" y="20" width="180" height="80" rx="8" fill="#dc3545" opacity="0.1" stroke="#dc3545" stroke-width="2"/>
+                  <text x="710" y="45" text-anchor="middle" font-weight="bold" font-size="12">Kurikulum</text>
+                  <text x="630" y="65" font-size="10">PK: id_kurikulum</text>
+                  <text x="630" y="80" font-size="10">FK: id_prodi</text>
+                  <rect x="20" y="130" width="180" height="80" rx="8" fill="#6f42c1" opacity="0.1" stroke="#6f42c1" stroke-width="2"/>
+                  <text x="110" y="155" text-anchor="middle" font-weight="bold" font-size="12">Mata_Kuliah</text>
+                  <text x="30" y="175" font-size="10">PK: id_matkul</text>
+                  <text x="30" y="190" font-size="10">kode, nama, sks</text>
+                  <rect x="220" y="130" width="180" height="80" rx="8" fill="#fd7e14" opacity="0.1" stroke="#fd7e14" stroke-width="2"/>
+                  <text x="310" y="155" text-anchor="middle" font-weight="bold" font-size="12">Dosen</text>
+                  <text x="230" y="175" font-size="10">PK: id_dosen</text>
+                  <text x="230" y="190" font-size="10">FK: id_prodi</text>
+                  <rect x="420" y="130" width="180" height="80" rx="8" fill="#20c997" opacity="0.1" stroke="#20c997" stroke-width="2"/>
+                  <text x="510" y="155" text-anchor="middle" font-weight="bold" font-size="12">Kelas</text>
+                  <text x="430" y="175" font-size="10">PK: id_kelas</text>
+                  <text x="430" y="190" font-size="10">FK: id_matkul, id_dosen</text>
+                  <rect x="620" y="130" width="180" height="80" rx="8" fill="#0dcaf0" opacity="0.1" stroke="#0dcaf0" stroke-width="2"/>
+                  <text x="710" y="155" text-anchor="middle" font-weight="bold" font-size="12">Mahasiswa</text>
+                  <text x="630" y="175" font-size="10">PK: id_mhs</text>
+                  <text x="630" y="190" font-size="10">FK: id_kelas</text>
+                  <rect x="20" y="240" width="180" height="80" rx="8" fill="#e83e8c" opacity="0.1" stroke="#e83e8c" stroke-width="2"/>
+                  <text x="110" y="265" text-anchor="middle" font-weight="bold" font-size="12">CPL</text>
+                  <text x="30" y="285" font-size="10">PK: id_cpl</text>
+                  <text x="30" y="300" font-size="10">kode, deskripsi, kategori</text>
+                  <rect x="220" y="240" width="180" height="80" rx="8" fill="#6610f2" opacity="0.1" stroke="#6610f2" stroke-width="2"/>
+                  <text x="310" y="265" text-anchor="middle" font-weight="bold" font-size="12">CPMK</text>
+                  <text x="230" y="285" font-size="10">PK: id_cpmk</text>
+                  <text x="230" y="300" font-size="10">FK: id_matkul</text>
+                  <rect x="420" y="240" width="180" height="80" rx="8" fill="#20c997" opacity="0.2" stroke="#20c997" stroke-width="2"/>
+                  <text x="510" y="265" text-anchor="middle" font-weight="bold" font-size="12">Pemetaan_CPL_CPMK</text>
+                  <text x="430" y="285" font-size="10">PK: id_pemetaan</text>
+                  <text x="430" y="300" font-size="10">FK: id_cpl, id_cpmk</text>
+                  <rect x="620" y="240" width="180" height="80" rx="8" fill="#fd7e14" opacity="0.2" stroke="#fd7e14" stroke-width="2"/>
+                  <text x="710" y="265" text-anchor="middle" font-weight="bold" font-size="12">Bobot_CPMK</text>
+                  <text x="630" y="285" font-size="10">PK: id_bobot_cpmk</text>
+                  <text x="630" y="300" font-size="10">FK: id_matkul, id_cpmk</text>
+                  <rect x="20" y="350" width="180" height="80" rx="8" fill="#198754" opacity="0.2" stroke="#198754" stroke-width="2"/>
+                  <text x="110" y="375" text-anchor="middle" font-weight="bold" font-size="12">Sub_CPMK</text>
+                  <text x="30" y="395" font-size="10">PK: id_sub_cpmk</text>
+                  <text x="30" y="410" font-size="10">FK: id_cpmk</text>
+                  <rect x="220" y="350" width="180" height="80" rx="8" fill="#0d6efd" opacity="0.2" stroke="#0d6efd" stroke-width="2"/>
+                  <text x="310" y="375" text-anchor="middle" font-weight="bold" font-size="12">Instrumen</text>
+                  <text x="230" y="395" font-size="10">PK: id_instrumen</text>
+                  <text x="230" y="410" font-size="10">FK: id_sub_cpmk</text>
+                  <rect x="420" y="350" width="180" height="80" rx="8" fill="#dc3545" opacity="0.2" stroke="#dc3545" stroke-width="2"/>
+                  <text x="510" y="375" text-anchor="middle" font-weight="bold" font-size="12">Bobot_Instrumen</text>
+                  <text x="430" y="395" font-size="10">PK: id_bobot_ins</text>
+                  <text x="430" y="410" font-size="10">FK: id_instrumen</text>
+                  <rect x="620" y="350" width="180" height="80" rx="8" fill="#ffc107" opacity="0.2" stroke="#ffc107" stroke-width="2"/>
+                  <text x="710" y="375" text-anchor="middle" font-weight="bold" font-size="12">Nilai_Mahasiswa</text>
+                  <text x="630" y="395" font-size="10">PK: id_nilai</text>
+                  <text x="630" y="410" font-size="10">FK: id_mhs, id_instrumen</text>
+                  <line x1="200" y1="60" x2="220" y2="60" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="4"/>
+                  <line x1="400" y1="60" x2="420" y2="60" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="4"/>
+                  <line x1="600" y1="60" x2="620" y2="60" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="4"/>
+                </svg>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="tabTables">
+              <div class="table-responsive">
+                <table class="table table-custom table-bordered">
+                  <thead class="table-primary"><tr><th>Tabel</th><th>Primary Key</th><th>Foreign Key</th><th>Attributes</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Tahun_Akademik</strong></td><td>id_ta</td><td>-</td><td>tahun, status</td></tr>
+                    <tr><td><strong>Fakultas</strong></td><td>id_fakultas</td><td>-</td><td>kode, nama</td></tr>
+                    <tr><td><strong>Program_Studi</strong></td><td>id_prodi</td><td>id_fakultas</td><td>kode, nama</td></tr>
+                    <tr><td><strong>Kurikulum</strong></td><td>id_kurikulum</td><td>id_prodi</td><td>tahun, nama</td></tr>
+                    <tr><td><strong>Mata_Kuliah</strong></td><td>id_matkul</td><td>-</td><td>kode, nama, sks, semester</td></tr>
+                    <tr><td><strong>Dosen</strong></td><td>id_dosen</td><td>id_prodi</td><td>nidn, nama</td></tr>
+                    <tr><td><strong>Kelas</strong></td><td>id_kelas</td><td>id_matkul, id_dosen</td><td>nama_kelas</td></tr>
+                    <tr><td><strong>Mahasiswa</strong></td><td>id_mhs</td><td>id_kelas</td><td>nim, nama, angkatan</td></tr>
+                    <tr><td><strong>CPL</strong></td><td>id_cpl</td><td>-</td><td>kode, deskripsi, kategori</td></tr>
+                    <tr><td><strong>CPMK</strong></td><td>id_cpmk</td><td>id_matkul</td><td>kode, deskripsi</td></tr>
+                    <tr><td><strong>Pemetaan_CPL_CPMK</strong></td><td>id_pemetaan</td><td>id_cpl, id_cpmk</td><td>-</td></tr>
+                    <tr><td><strong>Bobot_CPMK</strong></td><td>id_bobot_cpmk</td><td>id_matkul, id_cpmk</td><td>bobot</td></tr>
+                    <tr><td><strong>Sub_CPMK</strong></td><td>id_sub_cpmk</td><td>id_cpmk</td><td>kode, deskripsi</td></tr>
+                    <tr><td><strong>Instrumen</strong></td><td>id_instrumen</td><td>id_sub_cpmk</td><td>kode, nama</td></tr>
+                    <tr><td><strong>Bobot_Instrumen</strong></td><td>id_bobot_ins</td><td>id_instrumen</td><td>bobot</td></tr>
+                    <tr><td><strong>Nilai_Mahasiswa</strong></td><td>id_nilai</td><td>id_mhs, id_instrumen</td><td>nilai</td></tr>
+                    <tr><td><strong>Target_CPL</strong></td><td>id_target</td><td>id_cpl</td><td>target_nilai</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="tabRelasi">
+              <div class="form-card">
+                <h6 class="fw-bold">Relasi Antar Tabel</h6>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item"><strong>Program_Studi → Fakultas:</strong> Many-to-One (N:1)</li>
+                  <li class="list-group-item"><strong>Kurikulum → Program_Studi:</strong> Many-to-One (N:1)</li>
+                  <li class="list-group-item"><strong>Dosen → Program_Studi:</strong> Many-to-One (N:1)</li>
+                  <li class="list-group-item"><strong>Kelas → Mata_Kuliah:</strong> Many-to-One (N:1)</li>
+                  <li class="list-group-item"><strong>Kelas → Dosen:</strong> Many-to-One (N:1)</li>
+                  <li class="list-group-item"><strong>Mahasiswa → Kelas:</strong> Many-to-One (N:1)</li>
+                  <li class="list-group-item"><strong>CPMK → Mata_Kuliah:</strong> Many-to-One (N:1)</li>
+                  <li class="list-group-item"><strong>Pemetaan_CPL_CPMK → CPL:</strong> Many-to-One (N:1)</li>
+                  <li class="list-group-item"><strong>Pemetaan_CPL_CPMK → CPMK:</strong> Many-to-One (N:1)</li>
+                </ul>
+                <h6 class="fw-bold mt-4">Constraints</h6>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item">✓ CPL tanpa CPMK → <strong>DITOLAK</strong></li>
+                  <li class="list-group-item">✓ CPMK tanpa Bobot → <strong>DITOLAK</strong></li>
+                  <li class="list-group-item">✓ Bobot CPMK ≠ 100% → <strong>WARNING</strong></li>
+                  <li class="list-group-item">✓ Nilai kosong → <strong>DITOLAK</strong></li>
+                  <li class="list-group-item">✓ Mahasiswa ganda (NIM duplikat) → <strong>DITOLAK</strong></li>
+                  <li class="list-group-item">✓ Mata kuliah belum dipetakan ke CPL → <strong>WARNING</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<script>
+// ============================================================
+// DATABASE
+// ============================================================
+const DB = {
+  tahunAkademik: [], semester: [], fakultas: [], prodi: [], kurikulum: [],
+  mataKuliah: [], dosen: [], kelas: [], mahasiswa: [],
+  cpl: [], cpmk: [], pemetaan: [], bobotCpmk: [],
+  subCpmk: [], instrumen: [], bobotInstrumen: [],
+  nilai: [], target: [],
+  hasilPerhitungan: { cpmk: [], ik: [], cpl: [] }
+};
+
+let radarChart, barChart, trendChart;
+let aiMappingSuggestions = [];
+let aiCpmkSuggestions = [];
+let aiBobotCpmkSuggestions = [];
+let aiBobotInsSuggestions = [];
+let uploadPreviewData = [];
+
+// ============================================================
+// BLOOM TAXONOMY KKO DICTIONARY
+// ============================================================
+const BLOOM_TAXONOMY = {
+  'C1-Mengingat': {
+    level: 1,
+    color: 'bloom-c1',
+    kko: ['menyebutkan', 'mengidentifikasi', 'mengetahui', 'menghafal', 'mendefinisikan', 'menuliskan', 'mendaftar', 'menandai', 'melabeli'],
+    description: 'Mengingat kembali informasi yang telah dipelajari'
+  },
+  'C2-Memahami': {
+    level: 2,
+    color: 'bloom-c2',
+    kko: ['menjelaskan', 'menguraikan', 'mendeskripsikan', 'meringkas', 'mengklasifikasi', 'memahami', 'menafsirkan', 'memberi contoh', 'menyimpulkan'],
+    description: 'Membangun makna dari materi pembelajaran'
+  },
+  'C3-Menerapkan': {
+    level: 3,
+    color: 'bloom-c3',
+    kko: ['menerapkan', 'menggunakan', 'mengimplementasi', 'menghitung', 'mendemonstrasikan', 'menyelesaikan', 'mengilustrasikan', 'memecahkan'],
+    description: 'Menggunakan prosedur dalam situasi tertentu'
+  },
+  'C4-Menganalisis': {
+    level: 4,
+    color: 'bloom-c4',
+    kko: ['menganalisis', 'membandingkan', 'membedakan', 'menghubungkan', 'memeriksa', 'menelaah', 'menginvestigasi', 'mendekomposisi'],
+    description: 'Memecah materi menjadi bagian-bagian penyusunnya'
+  },
+  'C5-Mengevaluasi': {
+    level: 5,
+    color: 'bloom-c5',
+    kko: ['mengevaluasi', 'menilai', 'mengkritisi', 'mempertimbangkan', 'menyimpulkan', 'menguji', 'memvalidasi', 'mengargumentasi'],
+    description: 'Membuat penilaian berdasarkan kriteria dan standar'
+  },
+  'C6-Mencipta': {
+    level: 6,
+    color: 'bloom-c6',
+    kko: ['merancang', 'menciptakan', 'membangun', 'mengembangkan', 'menyusun', 'mendesain', 'memformulasikan', 'mengkonstruksi', 'menghasilkan'],
+    description: 'Menyatukan bagian-bagian untuk membentuk keseluruhan yang baru'
+  }
+};
+
+// CPL Category to Bloom Level mapping
+const CPL_TO_BLOOM = {
+  'Sikap': ['C1-Mengingat', 'C2-Memahami', 'C3-Menerapkan'],
+  'Pengetahuan': ['C1-Mengingat', 'C2-Memahami', 'C3-Menerapkan', 'C4-Menganalisis', 'C5-Mengevaluasi'],
+  'Keterampilan Umum': ['C3-Menerapkan', 'C4-Menganalisis', 'C5-Mengevaluasi'],
+  'Keterampilan Khusus': ['C3-Menerapkan', 'C4-Menganalisis', 'C5-Mengevaluasi', 'C6-Mencipta']
+};
+
+// CPMK Templates based on subject domain
+const CPMK_TEMPLATES = {
+  'Al-Quran': [
+    'Mahasiswa mampu {KKO} konsep dasar ilmu Al-Quran dengan benar',
+    'Mahasiswa mampu {KKO} ayat-ayat Al-Quran terkait tema kajian',
+    'Mahasiswa mampu {KKO} kaidah tajwid dalam membaca Al-Quran',
+    'Mahasiswa mampu {KKO} asbabun nuzul ayat-ayat pilihan'
+  ],
+  'Hadits': [
+    'Mahasiswa mampu {KKO} konsep dasar ilmu hadits',
+    'Mahasiswa mampu {KKO} kualitas hadits dari segi sanad dan matan',
+    'Mahasiswa mampu {KKO} kandungan hadits terkait tema kajian'
+  ],
+  'Akidah': [
+    'Mahasiswa mampu {KKO} prinsip-prinsip akidah Islam',
+    'Mahasiswa mampu {KKO} rukun iman dengan dalil naqli dan aqli',
+    'Mahasiswa mampu {KKO} hubungan antara akidah dan akhlak'
+  ],
+  'Akhlak': [
+    'Mahasiswa mampu {KKO} nilai-nilai akhlak mulia dalam Islam',
+    'Mahasiswa mampu {KKO} perilaku akhlak terpuji dalam kehidupan sehari-hari',
+    'Mahasiswa mampu {KKO} dampak akhlak terhadap kehidupan sosial'
+  ],
+  'Fikih': [
+    'Mahasiswa mampu {KKO} ketentuan hukum Islam dalam berbagai aspek',
+    'Mahasiswa mampu {KKO} tata cara ibadah sesuai syariat Islam',
+    'Mahasiswa mampu {KKO} masalah-masalah fikih kontemporer'
+  ],
+  'Pembelajaran': [
+    'Mahasiswa mampu {KKO} rencana pelaksanaan pembelajaran (RPP) yang inovatif',
+    'Mahasiswa mampu {KKO} media pembelajaran yang sesuai dengan karakteristik materi',
+    'Mahasiswa mampu {KKO} strategi pembelajaran yang berpusat pada mahasiswa',
+    'Mahasiswa mampu {KKO} evaluasi pembelajaran yang autentik'
+  ],
+  'default': [
+    'Mahasiswa mampu {KKO} konsep dasar bidang kajian dengan benar',
+    'Mahasiswa mampu {KKO} teori-teori utama dalam bidang kajian',
+    'Mahasiswa mampu {KKO} aplikasi konsep dalam konteks nyata',
+    'Mahasiswa mampu {KKO} permasalahan terkait bidang kajian secara kritis'
+  ]
+};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showModule(modId, el) {
+  document.querySelectorAll('.module-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item-custom').forEach(n => n.classList.remove('active'));
+  
+  const mod = document.getElementById('mod-' + modId);
+  if (mod) mod.classList.add('active');
+  if (el && el.classList) el.classList.add('active');
+  
+  const titles = {
+    'dashboard': ['Dashboard CPL', 'Outcome Based Education - FAI UNISMA Malang'],
+    'tahun-akademik': ['Tahun Akademik', 'Kelola data tahun akademik'],
+    'semester': ['Semester', 'Kelola data semester'],
+    'fakultas': ['Fakultas', 'Kelola data fakultas'],
+    'prodi': ['Program Studi', 'Kelola data program studi'],
+    'kurikulum': ['Kurikulum', 'Kelola data kurikulum'],
+    'mata-kuliah': ['Mata Kuliah', 'Kelola data mata kuliah'],
+    'dosen': ['Dosen Pengampu', 'Kelola data dosen'],
+    'kelas': ['Kelas', 'Kelola data kelas'],
+    'mahasiswa': ['Mahasiswa', 'Kelola data mahasiswa'],
+    'cpl': ['CPL', 'Capaian Pembelajaran Lulusan'],
+    'cpmk': ['CPMK', 'Capaian Pembelajaran MK dengan Saran AI'],
+    'pemetaan': ['Pemetaan CPL → CPMK', 'Mapping CPL ke CPMK dengan Saran AI'],
+    'bobot-cpmk': ['Bobot CPMK', 'Pengaturan bobot CPMK dengan Saran AI'],
+    'sub-cpmk': ['Sub CPMK', 'Sub Capaian Pembelajaran MK dengan Generate AI'],
+    'instrumen': ['Instrumen Penilaian', 'Kelola instrumen penilaian'],
+    'bobot-instrumen': ['Bobot Instrumen', 'Pengaturan bobot instrumen dengan Saran AI'],
+    'nilai': ['Nilai Mahasiswa', 'Input nilai manual atau upload file'],
+    'perhitungan': ['Perhitungan OBE', 'Mesin perhitungan OBE'],
+    'target': ['Target CPL', 'Target ketercapaian CPL'],
+    'rekap': ['Rekap Laporan', 'Laporan rekapitulasi'],
+    'ai': ['AI Recommendations', 'Rekomendasi berbasis AI'],
+    'database': ['Database & ERD', 'Struktur database 3NF']
+  };
+  
+  if (titles[modId]) {
+    document.getElementById('pageTitle').textContent = titles[modId][0];
+    document.getElementById('pageSubtitle').textContent = titles[modId][1];
+  }
+  
+  if (modId === 'dashboard') updateDashboard();
+  if (modId === 'rekap') updateRekap();
+  if (window.innerWidth < 992) document.getElementById('sidebar').classList.remove('show');
+}
+
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('show'); }
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-bs-theme');
+  const newTheme = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-bs-theme', newTheme);
+  document.getElementById('themeIcon').className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(message, type = 'success') {
+  const container = document.getElementById('toastContainer');
+  const colors = { success: 'bg-success', danger: 'bg-danger', warning: 'bg-warning text-dark', info: 'bg-info text-dark' };
+  const toast = document.createElement('div');
+  toast.className = `toast show ${colors[type]} text-white mb-2`;
+  toast.style.minWidth = '300px';
+  toast.innerHTML = `<div class="toast-body"><i class="fas fa-${type === 'success' ? 'check' : type === 'danger' ? 'times' : 'exclamation'}-circle"></i> ${message}</div>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+// ============================================================
+// CRUD OPERATIONS
+// ============================================================
+function addTahunAkademik() {
+  const tahun = document.getElementById('taTahun').value.trim();
+  const status = document.getElementById('taStatus').value;
+  if (!tahun) return showToast('Tahun akademik wajib diisi', 'danger');
+  DB.tahunAkademik.push({ id: Date.now(), tahun, status });
+  document.getElementById('taTahun').value = '';
+  renderTahunAkademik(); updateSelects();
+  showToast('Tahun akademik berhasil ditambahkan');
+}
+function renderTahunAkademik() {
+  document.getElementById('tblTahunAkademik').innerHTML = DB.tahunAkademik.map((t, i) => `
+    <tr><td>${i+1}</td><td>${t.tahun}</td><td><span class="badge bg-${t.status === 'Aktif' ? 'success' : 'secondary'}">${t.status}</span></td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('tahunAkademik',${t.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+function addSemester() {
+  const ke = document.getElementById('semKe').value;
+  const nama = document.getElementById('semNama').value.trim();
+  const ta = document.getElementById('semTA').value;
+  if (!ke || !nama) return showToast('Semester wajib diisi', 'danger');
+  DB.semester.push({ id: Date.now(), ke, nama, ta });
+  document.getElementById('semKe').value = ''; document.getElementById('semNama').value = '';
+  renderSemester(); showToast('Semester berhasil ditambahkan');
+}
+function renderSemester() {
+  document.getElementById('tblSemester').innerHTML = DB.semester.map((s, i) => `
+    <tr><td>${i+1}</td><td>${s.ke}</td><td>${s.nama}</td><td>${s.ta}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('semester',${s.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+function addFakultas() {
+  const kode = document.getElementById('fakKode').value.trim();
+  const nama = document.getElementById('fakNama').value.trim();
+  if (!kode || !nama) return showToast('Fakultas wajib diisi', 'danger');
+  DB.fakultas.push({ id: Date.now(), kode, nama });
+  document.getElementById('fakKode').value = ''; document.getElementById('fakNama').value = '';
+  renderFakultas(); updateSelects(); showToast('Fakultas berhasil ditambahkan');
+}
+function renderFakultas() {
+  document.getElementById('tblFakultas').innerHTML = DB.fakultas.map((f, i) => `
+    <tr><td>${i+1}</td><td>${f.kode}</td><td>${f.nama}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('fakultas',${f.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+function addProdi() {
+  const kode = document.getElementById('prodiKode').value.trim();
+  const nama = document.getElementById('prodiNama').value.trim();
+  const fakultas = document.getElementById('prodiFakultas').value;
+  if (!kode || !nama) return showToast('Prodi wajib diisi', 'danger');
+  DB.prodi.push({ id: Date.now(), kode, nama, fakultas });
+  document.getElementById('prodiKode').value = ''; document.getElementById('prodiNama').value = '';
+  renderProdi(); updateSelects(); showToast('Program studi berhasil ditambahkan');
+}
+function renderProdi() {
+  document.getElementById('tblProdi').innerHTML = DB.prodi.map((p, i) => `
+    <tr><td>${i+1}</td><td>${p.kode}</td><td>${p.nama}</td><td>${p.fakultas}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('prodi',${p.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+function addKurikulum() {
+  const tahun = document.getElementById('kurTahun').value.trim();
+  const nama = document.getElementById('kurNama').value.trim();
+  const prodi = document.getElementById('kurProdi').value;
+  if (!tahun || !nama) return showToast('Kurikulum wajib diisi', 'danger');
+  DB.kurikulum.push({ id: Date.now(), tahun, nama, prodi });
+  document.getElementById('kurTahun').value = ''; document.getElementById('kurNama').value = '';
+  renderKurikulum(); showToast('Kurikulum berhasil ditambahkan');
+}
+function renderKurikulum() {
+  document.getElementById('tblKurikulum').innerHTML = DB.kurikulum.map((k, i) => `
+    <tr><td>${i+1}</td><td>${k.tahun}</td><td>${k.nama}</td><td>${k.prodi}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('kurikulum',${k.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+function addMataKuliah() {
+  const kode = document.getElementById('mkKode').value.trim();
+  const nama = document.getElementById('mkNama').value.trim();
+  const sks = document.getElementById('mkSks').value;
+  const sem = document.getElementById('mkSem').value;
+  if (!kode || !nama || !sks) return showToast('Mata kuliah wajib diisi', 'danger');
+  DB.mataKuliah.push({ id: Date.now(), kode, nama, sks, sem });
+  ['mkKode','mkNama','mkSks','mkSem'].forEach(id => document.getElementById(id).value = '');
+  renderMataKuliah(); updateSelects(); showToast('Mata kuliah berhasil ditambahkan');
+}
+function renderMataKuliah() {
+  document.getElementById('tblMataKuliah').innerHTML = DB.mataKuliah.map((m, i) => `
+    <tr><td>${i+1}</td><td>${m.kode}</td><td>${m.nama}</td><td>${m.sks}</td><td>${m.sem}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('mataKuliah',${m.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+function addDosen() {
+  const nidn = document.getElementById('dosNidn').value.trim();
+  const nama = document.getElementById('dosNama').value.trim();
+  const prodi = document.getElementById('dosProdi').value;
+  if (!nidn || !nama) return showToast('Dosen wajib diisi', 'danger');
+  DB.dosen.push({ id: Date.now(), nidn, nama, prodi });
+  document.getElementById('dosNidn').value = ''; document.getElementById('dosNama').value = '';
+  renderDosen(); updateSelects(); showToast('Dosen berhasil ditambahkan');
+}
+function renderDosen() {
+  document.getElementById('tblDosen').innerHTML = DB.dosen.map((d, i) => `
+    <tr><td>${i+1}</td><td>${d.nidn}</td><td>${d.nama}</td><td>${d.prodi}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('dosen',${d.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+function addKelas() {
+  const nama = document.getElementById('kelNama').value.trim();
+  const matkul = document.getElementById('kelMatkul').value;
+  const dosen = document.getElementById('kelDosen').value;
+  if (!nama) return showToast('Kelas wajib diisi', 'danger');
+  DB.kelas.push({ id: Date.now(), nama, matkul, dosen });
+  document.getElementById('kelNama').value = '';
+  renderKelas(); updateSelects(); showToast('Kelas berhasil ditambahkan');
+}
+function renderKelas() {
+  document.getElementById('tblKelas').innerHTML = DB.kelas.map((k, i) => `
+    <tr><td>${i+1}</td><td>${k.nama}</td><td>${k.matkul}</td><td>${k.dosen}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('kelas',${k.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+function addMahasiswa() {
+  const nim = document.getElementById('mhsNim').value.trim();
+  const nama = document.getElementById('mhsNama').value.trim();
+  const angkatan = document.getElementById('mhsAngkatan').value.trim();
+  const kelas = document.getElementById('mhsKelas').value;
+  if (!nim || !nama) return showToast('Mahasiswa wajib diisi', 'danger');
+  if (DB.mahasiswa.some(m => m.nim === nim)) return showToast('NIM sudah ada (duplikat)', 'danger');
+  DB.mahasiswa.push({ id: Date.now(), nim, nama, angkatan, kelas });
+  ['mhsNim','mhsNama','mhsAngkatan'].forEach(id => document.getElementById(id).value = '');
+  renderMahasiswa(); updateSelects(); showToast('Mahasiswa berhasil ditambahkan');
+}
+function renderMahasiswa() {
+  document.getElementById('tblMahasiswa').innerHTML = DB.mahasiswa.map((m, i) => `
+    <tr><td>${i+1}</td><td>${m.nim}</td><td>${m.nama}</td><td>${m.angkatan}</td><td>${m.kelas}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('mahasiswa',${m.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+function addCPL() {
+  const kode = document.getElementById('cplKode').value.trim();
+  const deskripsi = document.getElementById('cplDeskripsi').value.trim();
+  const kategori = document.getElementById('cplKategori').value;
+  if (!kode || !deskripsi) return showToast('CPL wajib diisi', 'danger');
+  DB.cpl.push({ id: Date.now(), kode, deskripsi, kategori });
+  document.getElementById('cplKode').value = ''; document.getElementById('cplDeskripsi').value = '';
+  renderCPL(); updateSelects(); showToast('CPL berhasil ditambahkan');
+}
+function renderCPL() {
+  document.getElementById('tblCPL').innerHTML = DB.cpl.map((c, i) => `
+    <tr><td>${i+1}</td><td>${c.kode}</td><td>${c.deskripsi}</td><td><span class="badge bg-info">${c.kategori}</span></td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('cpl',${c.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+// ============================================================
+// CPMK CRUD WITH AI
+// ============================================================
+function detectBloomLevel(description) {
+  if (!description) return null;
+  const desc = description.toLowerCase();
+  for (const [level, data] of Object.entries(BLOOM_TAXONOMY)) {
+    for (const kko of data.kko) {
+      if (desc.includes(kko)) return level;
+    }
+  }
+  return null;
+}
+
+function addCPMK() {
+  const kode = document.getElementById('cpmkKode').value.trim();
+  const deskripsi = document.getElementById('cpmkDeskripsi').value.trim();
+  const matkul = document.getElementById('cpmkMatkul').value;
+  if (!kode || !deskripsi) return showToast('CPMK wajib diisi', 'danger');
+  const bloomLevel = detectBloomLevel(deskripsi);
+  DB.cpmk.push({ id: Date.now(), kode, deskripsi, matkul, bloomLevel, source: 'Manual' });
+  document.getElementById('cpmkKode').value = ''; document.getElementById('cpmkDeskripsi').value = '';
+  renderCPMK(); updateSelects(); showToast('CPMK berhasil ditambahkan');
+}
+
+function renderCPMK() {
+  document.getElementById('cpmkCount').textContent = DB.cpmk.length + ' CPMK';
+  document.getElementById('tblCPMK').innerHTML = DB.cpmk.map((c, i) => {
+    const bloomBadge = c.bloomLevel 
+      ? `<span class="bloom-level-badge ${BLOOM_TAXONOMY[c.bloomLevel].color}">${c.bloomLevel}</span>`
+      : '<span class="text-muted small">-</span>';
+    const sourceBadge = c.source === 'AI'
+      ? '<span class="badge" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;"><i class="fas fa-robot"></i> AI</span>'
+      : '<span class="badge bg-secondary">Manual</span>';
+    return `<tr>
+      <td>${i+1}</td>
+      <td><strong>${c.kode}</strong></td>
+      <td>${c.deskripsi}</td>
+      <td>${c.matkul}</td>
+      <td>${bloomBadge}</td>
+      <td>${sourceBadge}</td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteItem('cpmk',${c.id})"><i class="fas fa-trash"></i></button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="7" class="text-center text-muted py-3">Belum ada CPMK. Tambahkan manual atau gunakan Saran AI.</td></tr>';
+}
+
+// ============================================================
+// AI CPMK SUGGESTION ENGINE
+// ============================================================
+function generateCpmkSuggestion() {
+  if (DB.cpl.length === 0) return showToast('Data CPL kosong. Tambahkan CPL terlebih dahulu.', 'danger');
+  if (DB.mataKuliah.length === 0) return showToast('Data Mata Kuliah kosong.', 'danger');
+  
+  const resultsDiv = document.getElementById('aiCpmkResults');
+  resultsDiv.innerHTML = `
+    <div class="ai-loading-overlay">
+      <div class="spinner-ai spinner-dark" style="width: 40px; height: 40px;"></div>
+      <div class="text-center">
+        <strong>AI sedang menganalisis CPL dan Mata Kuliah...</strong>
+        <div class="small text-muted mt-1">Menyesuaikan KKO Taksonomi Bloom dengan kategori CPL</div>
+      </div>
+    </div>
+  `;
+  
+  setTimeout(() => {
+    aiCpmkSuggestions = [];
+    const existingKodes = DB.cpmk.map(c => c.kode);
+    let counter = existingKodes.length + 1;
+    
+    DB.mataKuliah.forEach(matkul => {
+      // Determine subject domain from matkul name
+      let domain = 'default';
+      const namaLower = matkul.nama.toLowerCase();
+      if (namaLower.includes('quran') || namaLower.includes('al-quran')) domain = 'Al-Quran';
+      else if (namaLower.includes('hadits') || namaLower.includes('hadist')) domain = 'Hadits';
+      else if (namaLower.includes('akidah') || namaLower.includes('aqidah')) domain = 'Akidah';
+      else if (namaLower.includes('akhlak')) domain = 'Akhlak';
+      else if (namaLower.includes('fikih') || namaLower.includes('fiqih')) domain = 'Fikih';
+      else if (namaLower.includes('pembelajaran') || namaLower.includes('metodologi') || namaLower.includes('pedagogi')) domain = 'Pembelajaran';
+      
+      const templates = CPMK_TEMPLATES[domain] || CPMK_TEMPLATES['default'];
+      
+      // For each CPL, generate CPMK with appropriate Bloom level
+      DB.cpl.forEach(cpl => {
+        const allowedLevels = CPL_TO_BLOOM[cpl.kategori] || ['C2-Memahami', 'C3-Menerapkan'];
+        // Pick one level for this suggestion
+        const levelKey = allowedLevels[Math.floor(Math.random() * allowedLevels.length)];
+        const levelData = BLOOM_TAXONOMY[levelKey];
+        
+        // Pick a KKO from the level
+        const kko = levelData.kko[Math.floor(Math.random() * levelData.kko.length)];
+        
+        // Pick a template
+        const template = templates[Math.floor(Math.random() * templates.length)];
+        const deskripsi = template.replace('{KKO}', kko);
+        
+        // Avoid duplicate
+        if (DB.cpmk.some(c => c.deskripsi === deskripsi && c.matkul === matkul.kode)) return;
+        
+        const kode = `CPMK-${String(counter).padStart(2, '0')}`;
+        counter++;
+        
+        // Calculate confidence based on alignment
+        let confidence = 'medium';
+        const cplDesc = cpl.deskripsi.toLowerCase();
+        let score = 50;
+        const reasons = [];
+        
+        // Check keyword alignment
+        if (cpl.kategori === 'Pengetahuan' && levelData.level >= 1 && levelData.level <= 3) { score += 20; reasons.push('Level Bloom sesuai dengan kategori Pengetahuan'); }
+        if (cpl.kategori === 'Keterampilan Khusus' && levelData.level >= 4) { score += 20; reasons.push('Level Bloom tinggi sesuai Keterampilan Khusus'); }
+        if (cpl.kategori === 'Keterampilan Umum' && levelData.level >= 3) { score += 15; reasons.push('Level Bloom sesuai Keterampilan Umum'); }
+        if (cpl.kategori === 'Sikap') { score += 10; reasons.push('KKO afektif untuk kategori Sikap'); }
+        
+        reasons.push(`KKO "${kko}" sesuai level ${levelKey}`);
+        reasons.push(`Template disesuaikan dengan domain ${domain}`);
+        
+        if (score >= 80) confidence = 'high';
+        else if (score >= 60) confidence = 'medium';
+        else confidence = 'low';
+        
+        aiCpmkSuggestions.push({
+          kode, deskripsi, matkul: matkul.kode, matkulName: matkul.nama,
+          cplKode: cpl.kode, cplKategori: cpl.kategori,
+          bloomLevel: levelKey, kko,
+          confidence, score, reasons,
+          domain
+        });
+      });
+    });
+    
+    // Sort by score
+    aiCpmkSuggestions.sort((a, b) => b.score - a.score);
+    // Limit to top 10
+    aiCpmkSuggestions = aiCpmkSuggestions.slice(0, 10);
+    
+    renderCpmkSuggestions();
+  }, 1200);
+}
+
+function renderCpmkSuggestions() {
+  const resultsDiv = document.getElementById('aiCpmkResults');
+  const divider = document.getElementById('cpmkDivider');
+  
+  if (aiCpmkSuggestions.length === 0) {
+    resultsDiv.innerHTML = `<div class="alert alert-info"><i class="fas fa-info-circle"></i> Tidak ada saran baru.</div>`;
+    divider.style.display = 'none';
+    return;
+  }
+  
+  divider.style.display = 'block';
+  
+  const highCount = aiCpmkSuggestions.filter(s => s.confidence === 'high').length;
+  const medCount = aiCpmkSuggestions.filter(s => s.confidence === 'medium').length;
+  
+  let html = `
+    <div class="alert alert-light border mb-3">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <i class="fas fa-lightbulb text-warning"></i> 
+          <strong>Ditemukan ${aiCpmkSuggestions.length} saran CPMK</strong> dengan KKO Taksonomi Bloom
+        </div>
+        <div class="d-flex gap-2">
+          <span class="confidence-badge confidence-high"><i class="fas fa-check-circle"></i> Tinggi: ${highCount}</span>
+          <span class="confidence-badge confidence-medium"><i class="fas fa-exclamation-circle"></i> Sedang: ${medCount}</span>
+        </div>
+      </div>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-sm btn-success" onclick="applyAllCpmkSuggestions()"><i class="fas fa-check-double"></i> Apply Semua</button>
+        <button class="btn btn-sm btn-outline-secondary" onclick="clearCpmkSuggestions()"><i class="fas fa-times"></i> Tutup</button>
+      </div>
+    </div>
+  `;
+  
+  aiCpmkSuggestions.forEach((s, idx) => {
+    const catClass = {
+      'Sikap': 'cat-sikap', 'Pengetahuan': 'cat-pengetahuan',
+      'Keterampilan Umum': 'cat-ku', 'Keterampilan Khusus': 'cat-kk'
+    }[s.cplKategori] || 'cat-pengetahuan';
+    
+    const bloomData = BLOOM_TAXONOMY[s.bloomLevel];
+    
+    html += `
+      <div class="ai-suggestion-card ${s.confidence}-confidence">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="badge bg-dark">${s.kode}</span>
+            <span class="bloom-level-badge ${bloomData.color}">${s.bloomLevel}</span>
+            <span class="category-tag ${catClass}">${s.cplKategori}</span>
+            <span class="confidence-badge confidence-${s.confidence}">
+              <i class="fas fa-${s.confidence === 'high' ? 'check-circle' : 'exclamation-circle'}"></i>
+              ${s.confidence === 'high' ? 'High' : 'Medium'} Confidence
+            </span>
+          </div>
+          <div class="d-flex gap-1">
+            <button class="btn btn-sm btn-success" onclick="applyCpmkSuggestion(${idx})" title="Apply"><i class="fas fa-check"></i> Apply</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="removeCpmkSuggestion(${idx})" title="Tolak"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+        
+        <div class="p-2 bg-light rounded mb-2">
+          <div class="small"><strong><i class="fas fa-crosshairs text-primary"></i> CPMK:</strong> ${s.deskripsi}</div>
+          <div class="small text-muted mt-1"><strong>Mata Kuliah:</strong> ${s.matkulName} (${s.matkul}) | <strong>Untuk CPL:</strong> ${s.cplKode}</div>
+          <div class="small text-muted"><strong>KKO:</strong> <code>${s.kko}</code> | <strong>Domain:</strong> ${s.domain}</div>
+        </div>
+        
+        <div>
+          <small class="text-muted fw-bold"><i class="fas fa-info-circle"></i> Alasan:</small>
+          <div class="mt-1">
+            ${s.reasons.map(r => `<span class="reason-chip"><i class="fas fa-check text-success"></i> ${r}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  });
+  
+  resultsDiv.innerHTML = html;
+}
+
+function applyCpmkSuggestion(idx) {
+  const s = aiCpmkSuggestions[idx];
+  if (!s) return;
+  
+  if (DB.cpmk.some(c => c.kode === s.kode)) {
+    return showToast('Kode CPMK sudah ada', 'warning');
+  }
+  
+  DB.cpmk.push({
+    id: Date.now() + idx,
+    kode: s.kode,
+    deskripsi: s.deskripsi,
+    matkul: s.matkul,
+    bloomLevel: s.bloomLevel,
+    source: 'AI'
+  });
+  
+  aiCpmkSuggestions.splice(idx, 1);
+  renderCPMK();
+  renderCpmkSuggestions();
+  updateSelects();
+  showToast(`CPMK ${s.kode} berhasil ditambahkan dari AI`, 'success');
+}
+
+function applyAllCpmkSuggestions() {
+  let count = 0;
+  aiCpmkSuggestions.forEach(s => {
+    if (!DB.cpmk.some(c => c.kode === s.kode)) {
+      DB.cpmk.push({
+        id: Date.now() + Math.random(),
+        kode: s.kode,
+        deskripsi: s.deskripsi,
+        matkul: s.matkul,
+        bloomLevel: s.bloomLevel,
+        source: 'AI'
+      });
+      count++;
+    }
+  });
+  aiCpmkSuggestions = [];
+  renderCPMK();
+  renderCpmkSuggestions();
+  updateSelects();
+  showToast(`${count} CPMK berhasil ditambahkan dari AI`, 'success');
+}
+
+function removeCpmkSuggestion(idx) {
+  aiCpmkSuggestions.splice(idx, 1);
+  renderCpmkSuggestions();
+  showToast('Saran ditolak', 'info');
+}
+
+function clearCpmkSuggestions() {
+  document.getElementById('aiCpmkResults').innerHTML = '';
+  document.getElementById('cpmkDivider').style.display = 'none';
+  aiCpmkSuggestions = [];
+}
+
+// ============================================================
+// PEMETAAN CRUD
+// ============================================================
+function addPemetaan() {
+  const cpl = document.getElementById('mapCpl').value;
+  const cpmk = document.getElementById('mapCpmk').value;
+  if (!cpl || !cpmk) return showToast('Pemetaan wajib diisi', 'danger');
+  if (DB.pemetaan.some(p => p.cpl === cpl && p.cpmk === cpmk)) return showToast('Pemetaan sudah ada', 'warning');
+  DB.pemetaan.push({ id: Date.now(), cpl, cpmk, source: 'Manual' });
+  renderPemetaan(); showToast('Pemetaan berhasil ditambahkan');
+}
+
+function renderPemetaan() {
+  document.getElementById('pemetaanCount').textContent = DB.pemetaan.length + ' pemetaan';
+  document.getElementById('tblPemetaan').innerHTML = DB.pemetaan.map((p, i) => {
+    const cpl = DB.cpl.find(c => c.kode === p.cpl);
+    const cpmk = DB.cpmk.find(c => c.kode === p.cpmk);
+    const matkul = cpmk ? DB.mataKuliah.find(m => m.kode === cpmk.matkul) : null;
+    const sourceBadge = p.source === 'AI' 
+      ? '<span class="badge" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;"><i class="fas fa-robot"></i> AI</span>'
+      : '<span class="badge bg-secondary">Manual</span>';
+    return `<tr>
+      <td>${i+1}</td><td><strong>${p.cpl}</strong></td>
+      <td><small>${cpl ? cpl.deskripsi.substring(0, 50) + '...' : '-'}</small></td>
+      <td><strong>${p.cpmk}</strong></td>
+      <td><small>${cpmk ? cpmk.deskripsi.substring(0, 50) + '...' : '-'}</small></td>
+      <td><small>${matkul ? matkul.nama : '-'}</small></td>
+      <td>${sourceBadge}</td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteItem('pemetaan',${p.id})"><i class="fas fa-trash"></i></button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="8" class="text-center text-muted py-3">Belum ada pemetaan.</td></tr>';
+}
+
+// AI Mapping Suggestion
+const AI_KEYWORDS = {
+  'Sikap': { primary: ['sikap','akhlak','religius','etika','moral','nilai','spiritual','iman','taqwa','jujur','disiplin','tanggung jawab','berakhlak'], secondary: ['menunjukkan','memiliki','menghayati','mengamalkan','berperilaku'] },
+  'Pengetahuan': { primary: ['konsep','teori','prinsip','kaidah','ilmu','pengetahuan','paham','memahami','menjelaskan','menguraikan','menganalisis','kajian','dalil','nash','ayat','hadits'], secondary: ['menguasai','mendeskripsikan','mengidentifikasi','menelaah'] },
+  'Keterampilan Umum': { primary: ['mengambil keputusan','pemecahan masalah','problem solving','komunikasi','kerja sama','kolaborasi','berpikir kritis','manajemen','literasi'], secondary: ['mampu','terampil','menerapkan'] },
+  'Keterampilan Khusus': { primary: ['merancang','membuat','mengembangkan','menciptakan','mengimplementasi','praktik','profesional','pedagogik','pembelajaran','RPP','modul','media'], secondary: ['mampu','terampil','mendesain','menyusun'] }
+};
+
+function calculateMappingScore(cpl, cpmk) {
+  let score = 0;
+  const reasons = [];
+  const cplDesc = cpl.deskripsi.toLowerCase();
+  const cpmkDesc = cpmk.deskripsi.toLowerCase();
+  const category = cpl.kategori;
+  const keywords = AI_KEYWORDS[category] || { primary: [], secondary: [] };
+  
+  let keywordHits = 0;
+  keywords.primary.forEach(kw => { if (cplDesc.includes(kw) || cpmkDesc.includes(kw)) keywordHits++; });
+  keywords.secondary.forEach(kw => { if (cpmkDesc.includes(kw)) keywordHits += 0.5; });
+  const keywordScore = Math.min(50, (keywordHits / Math.max(keywords.primary.length, 1)) * 50);
+  score += keywordScore;
+  if (keywordScore > 20) reasons.push(`Kesesuaian kata kunci (${category})`);
+  
+  const domainMap = {
+    'Sikap': ['sikap','akhlak','moral','etika','religius','nilai','iman'],
+    'Pengetahuan': ['konsep','teori','ilmu','paham','analisis','kajian','dalil'],
+    'Keterampilan Umum': ['komunikasi','kolaborasi','problem solving','berpikir','manajemen'],
+    'Keterampilan Khusus': ['merancang','praktik','pembelajaran','profesional','pedagogik','RPP','modul']
+  };
+  
+  const domainKeywords = domainMap[category] || [];
+  let domainHits = 0;
+  domainKeywords.forEach(kw => { if (cpmkDesc.includes(kw.toLowerCase())) domainHits++; });
+  const domainScore = Math.min(30, (domainHits / Math.max(domainKeywords.length, 1)) * 30);
+  score += domainScore;
+  if (domainScore > 10) reasons.push(`Kesesuaian domain kompetensi`);
+  
+  let bloomMatch = false;
+  for (const [level, verbs] of Object.entries(BLOOM_TAXONOMY)) {
+    const cpmkBloom = verbs.kko.some(v => cpmkDesc.includes(v));
+    const cplBloom = verbs.kko.some(v => cplDesc.includes(v));
+    if (cpmkBloom && cplBloom) { bloomMatch = true; reasons.push(`Selaras pada level ${level}`); score += 20; break; }
+  }
+  if (!bloomMatch) {
+    const hasVerb = Object.values(BLOOM_TAXONOMY).some(v => v.kko.some(k => cpmkDesc.includes(k)));
+    if (hasVerb) { score += 10; reasons.push(`CPMK memiliki KKO terukur`); }
+  }
+  
+  return { score: Math.round(score), reasons };
+}
+
+function generateMappingSuggestion() {
+  if (DB.cpl.length === 0) return showToast('Data CPL kosong', 'danger');
+  if (DB.cpmk.length === 0) return showToast('Data CPMK kosong', 'danger');
+  
+  const resultsDiv = document.getElementById('aiMappingResults');
+  resultsDiv.innerHTML = `<div class="ai-loading-overlay"><div class="spinner-ai spinner-dark" style="width: 40px; height: 40px;"></div><div class="text-center"><strong>AI sedang menganalisis...</strong><div class="small text-muted mt-1">Menganalisis ${DB.cpl.length} CPL × ${DB.cpmk.length} CPMK</div></div></div>`;
+  
+  setTimeout(() => {
+    aiMappingSuggestions = [];
+    DB.cpl.forEach(cpl => {
+      DB.cpmk.forEach(cpmk => {
+        if (DB.pemetaan.some(p => p.cpl === cpl.kode && p.cpmk === cpmk.kode)) return;
+        const { score, reasons } = calculateMappingScore(cpl, cpmk);
+        if (score >= 30) {
+          const matkul = DB.mataKuliah.find(m => m.kode === cpmk.matkul);
+          let confidence = score >= 70 ? 'high' : score >= 50 ? 'medium' : 'low';
+          aiMappingSuggestions.push({
+            cpl: cpl.kode, cplDesc: cpl.deskripsi, cplCategory: cpl.kategori,
+            cpmk: cpmk.kode, cpmkDesc: cpmk.deskripsi,
+            matkul: cpmk.matkul, matkulName: matkul ? matkul.nama : '-',
+            score, confidence, reasons
+          });
+        }
+      });
+    });
+    aiMappingSuggestions.sort((a, b) => b.score - a.score);
+    renderMappingSuggestions();
+  }, 1200);
+}
+
+function renderMappingSuggestions() {
+  const resultsDiv = document.getElementById('aiMappingResults');
+  if (aiMappingSuggestions.length === 0) {
+    resultsDiv.innerHTML = `<div class="alert alert-info"><i class="fas fa-info-circle"></i> Tidak ada saran baru.</div>`;
+    return;
+  }
+  
+  const highCount = aiMappingSuggestions.filter(s => s.confidence === 'high').length;
+  const medCount = aiMappingSuggestions.filter(s => s.confidence === 'medium').length;
+  const lowCount = aiMappingSuggestions.filter(s => s.confidence === 'low').length;
+  
+  let html = `
+    <div class="alert alert-light border mb-3">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div><i class="fas fa-lightbulb text-warning"></i> <strong>Ditemukan ${aiMappingSuggestions.length} saran pemetaan</strong></div>
+        <div class="d-flex gap-2">
+          <span class="confidence-badge confidence-high"><i class="fas fa-check-circle"></i> Tinggi: ${highCount}</span>
+          <span class="confidence-badge confidence-medium"><i class="fas fa-exclamation-circle"></i> Sedang: ${medCount}</span>
+          <span class="confidence-badge confidence-low"><i class="fas fa-times-circle"></i> Rendah: ${lowCount}</span>
+        </div>
+      </div>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-sm btn-success" onclick="applyAllMappingSuggestions()"><i class="fas fa-check-double"></i> Apply Semua (High + Medium)</button>
+        <button class="btn btn-sm btn-outline-secondary" onclick="clearMappingSuggestion()"><i class="fas fa-times"></i> Tutup</button>
+      </div>
+    </div>
+  `;
+  
+  aiMappingSuggestions.forEach((s, idx) => {
+    const catClass = { 'Sikap': 'cat-sikap', 'Pengetahuan': 'cat-pengetahuan', 'Keterampilan Umum': 'cat-ku', 'Keterampilan Khusus': 'cat-kk' }[s.cplCategory] || 'cat-pengetahuan';
+    html += `
+      <div class="ai-suggestion-card ${s.confidence}-confidence">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="mapping-arrow"><strong>${s.cpl}</strong> <i class="fas fa-arrow-right"></i> <strong>${s.cpmk}</strong></span>
+            <span class="category-tag ${catClass}">${s.cplCategory}</span>
+            <span class="confidence-badge confidence-${s.confidence}"><i class="fas fa-${s.confidence === 'high' ? 'check-circle' : s.confidence === 'medium' ? 'exclamation-circle' : 'times-circle'}"></i> ${s.confidence === 'high' ? 'High' : s.confidence === 'medium' ? 'Medium' : 'Low'}</span>
+            <span class="badge bg-dark">${s.score}% match</span>
+          </div>
+          <div class="d-flex gap-1">
+            <button class="btn btn-sm btn-success" onclick="applyMappingSuggestion(${idx})"><i class="fas fa-check"></i></button>
+            <button class="btn btn-sm btn-outline-danger" onclick="removeMappingSuggestion(${idx})"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col-md-6"><div class="p-2 bg-light rounded small"><div class="fw-bold text-primary mb-1"><i class="fas fa-bullseye"></i> CPL: ${s.cpl}</div><div class="text-muted">${s.cplDesc}</div></div></div>
+          <div class="col-md-6"><div class="p-2 bg-light rounded small"><div class="fw-bold text-success mb-1"><i class="fas fa-crosshairs"></i> CPMK: ${s.cpmk} <small class="text-muted">(${s.matkulName})</small></div><div class="text-muted">${s.cpmkDesc}</div></div></div>
+        </div>
+        <div><small class="text-muted fw-bold"><i class="fas fa-info-circle"></i> Alasan:</small><div class="mt-1">${s.reasons.map(r => `<span class="reason-chip"><i class="fas fa-check text-success"></i> ${r}</span>`).join('')}</div></div>
+      </div>
+    `;
+  });
+  resultsDiv.innerHTML = html;
+}
+
+function applyMappingSuggestion(idx) {
+  const s = aiMappingSuggestions[idx];
+  if (!s) return;
+  if (DB.pemetaan.some(p => p.cpl === s.cpl && p.cpmk === s.cpmk)) return showToast('Pemetaan sudah ada', 'warning');
+  DB.pemetaan.push({ id: Date.now() + idx, cpl: s.cpl, cpmk: s.cpmk, source: 'AI' });
+  aiMappingSuggestions.splice(idx, 1);
+  renderPemetaan(); renderMappingSuggestions();
+  showToast(`Pemetaan ${s.cpl} → ${s.cpmk} berhasil ditambahkan`, 'success');
+}
+
+function applyAllMappingSuggestions() {
+  const toApply = aiMappingSuggestions.filter(s => s.confidence === 'high' || s.confidence === 'medium');
+  let addedCount = 0;
+  toApply.forEach(s => {
+    if (!DB.pemetaan.some(p => p.cpl === s.cpl && p.cpmk === s.cpmk)) {
+      DB.pemetaan.push({ id: Date.now() + Math.random(), cpl: s.cpl, cpmk: s.cpmk, source: 'AI' });
+      addedCount++;
+    }
+  });
+  aiMappingSuggestions = aiMappingSuggestions.filter(s => s.confidence === 'low');
+  renderPemetaan(); renderMappingSuggestions();
+  showToast(`${addedCount} pemetaan berhasil ditambahkan`, 'success');
+}
+
+function removeMappingSuggestion(idx) {
+  aiMappingSuggestions.splice(idx, 1);
+  renderMappingSuggestions();
+  showToast('Saran ditolak', 'info');
+}
+
+function clearMappingSuggestion() {
+  document.getElementById('aiMappingResults').innerHTML = '';
+  aiMappingSuggestions = [];
+}
+
+// ============================================================
+// BOBOT CPMK CRUD WITH AI
+// ============================================================
+function addBobotCpmk() {
+  const matkul = document.getElementById('bobotCpmkMatkul').value;
+  const cpmk = document.getElementById('bobotCpmkCpmk').value;
+  const bobot = parseFloat(document.getElementById('bobotCpmkNilai').value);
+  if (!matkul || !cpmk || isNaN(bobot)) return showToast('Bobot CPMK wajib diisi', 'danger');
+  DB.bobotCpmk.push({ id: Date.now(), matkul, cpmk, bobot, source: 'Manual' });
+  document.getElementById('bobotCpmkNilai').value = '';
+  renderBobotCpmk(); updateBobotCpmkTotal();
+  showToast('Bobot CPMK berhasil ditambahkan');
+}
+
+function renderBobotCpmk() {
+  document.getElementById('tblBobotCpmk').innerHTML = DB.bobotCpmk.map((b, i) => {
+    const sourceBadge = b.source === 'AI'
+      ? '<span class="badge" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;"><i class="fas fa-robot"></i> AI</span>'
+      : '<span class="badge bg-secondary">Manual</span>';
+    return `<tr><td>${i+1}</td><td>${b.matkul}</td><td>${b.cpmk}</td><td>${b.bobot}%</td><td>${sourceBadge}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('bobotCpmk',${b.id})"><i class="fas fa-trash"></i></button></td></tr>`;
+  }).join('');
+}
+
+function updateBobotCpmkTotal() {
+  const matkul = document.getElementById('bobotCpmkMatkul').value;
+  const total = DB.bobotCpmk.filter(b => b.matkul === matkul).reduce((s, b) => s + b.bobot, 0);
+  document.getElementById('totalBobotCpmk').textContent = total.toFixed(2);
+  const statusEl = document.getElementById('bobotCpmkStatus');
+  if (total === 100) statusEl.innerHTML = '<span class="badge bg-success">✓ Valid</span>';
+  else if (total > 0) statusEl.innerHTML = `<span class="badge bg-warning text-dark">⚠ Belum 100% (${total > 100 ? 'lebih' : 'kurang'} ${Math.abs(100-total).toFixed(2)}%)</span>`;
+  else statusEl.innerHTML = '';
+}
+
+function loadBobotCpmk() { updateBobotCpmkTotal(); }
+
+// AI Bobot CPMK Suggestion
+function generateBobotCpmkSuggestion() {
+  const matkul = document.getElementById('bobotCpmkMatkul').value;
+  if (!matkul) return showToast('Pilih Mata Kuliah terlebih dahulu', 'danger');
+  
+  const cpmkForMatkul = DB.cpmk.filter(c => c.matkul === matkul);
+  if (cpmkForMatkul.length === 0) return showToast('Belum ada CPMK untuk mata kuliah ini', 'danger');
+  
+  const existingBobot = DB.bobotCpmk.filter(b => b.matkul === matkul);
+  if (existingBobot.length > 0) {
+    if (!confirm(`Sudah ada ${existingBobot.length} bobot CPMK untuk ${matkul}. Saran AI akan menambahkan yang belum ada. Lanjutkan?`)) return;
+  }
+  
+  const resultsDiv = document.getElementById('aiBobotCpmkResults');
+  resultsDiv.innerHTML = `<div class="ai-loading-overlay"><div class="spinner-ai spinner-dark" style="width: 40px; height: 40px;"></div><div class="text-center"><strong>AI sedang menganalisis kompleksitas CPMK...</strong></div></div>`;
+  
+  setTimeout(() => {
+    aiBobotCpmkSuggestions = [];
+    
+    // Calculate suggested bobot based on Bloom level and complexity
+    cpmkForMatkul.forEach(cpmk => {
+      if (existingBobot.some(b => b.cpmk === cpmk.kode)) return;
+      
+      let baseWeight = 20; // default
+      const bloomLevel = cpmk.bloomLevel ? BLOOM_TAXONOMY[cpmk.bloomLevel]?.level : 3;
+      
+      // Higher bloom level = higher weight (more complex)
+      if (bloomLevel >= 5) baseWeight = 30;
+      else if (bloomLevel >= 4) baseWeight = 25;
+      else if (bloomLevel >= 3) baseWeight = 20;
+      else if (bloomLevel >= 2) baseWeight = 15;
+      else baseWeight = 10;
+      
+      const reasons = [];
+      if (bloomLevel >= 5) reasons.push('Level Bloom tinggi (C5-C6), bobot lebih besar');
+      else if (bloomLevel >= 3) reasons.push('Level Bloom menengah (C3-C4), bobot proporsional');
+      else reasons.push('Level Bloom dasar (C1-C2), bobot lebih kecil');
+      reasons.push('Disesuaikan dengan kompleksitas CPMK');
+      
+      aiBobotCpmkSuggestions.push({
+        matkul, cpmk: cpmk.kode, cpmkDesc: cpmk.deskripsi,
+        suggestedBobot: baseWeight, bloomLevel,
+        status: 'pending', reasons
+      });
+    });
+    
+    // Normalize to 100%
+    const totalSuggested = aiBobotCpmkSuggestions.reduce((s, b) => s + b.suggestedBobot, 0);
+    if (totalSuggested > 0 && aiBobotCpmkSuggestions.length > 0) {
+      const factor = 100 / totalSuggested;
+      aiBobotCpmkSuggestions.forEach(s => {
+        s.suggestedBobot = Math.round(s.suggestedBobot * factor * 100) / 100;
+      });
+      // Adjust rounding to exactly 100
+      const newTotal = aiBobotCpmkSuggestions.reduce((s, b) => s + b.suggestedBobot, 0);
+      if (Math.abs(newTotal - 100) > 0.01 && aiBobotCpmkSuggestions.length > 0) {
+        aiBobotCpmkSuggestions[0].suggestedBobot += (100 - newTotal);
+        aiBobotCpmkSuggestions[0].suggestedBobot = Math.round(aiBobotCpmkSuggestions[0].suggestedBobot * 100) / 100;
+      }
+    }
+    
+    renderBobotCpmkSuggestions();
+  }, 1000);
+}
+
+function renderBobotCpmkSuggestions() {
+  const resultsDiv = document.getElementById('aiBobotCpmkResults');
+  const divider = document.getElementById('bobotCpmkDivider');
+  
+  if (aiBobotCpmkSuggestions.length === 0) {
+    resultsDiv.innerHTML = `<div class="alert alert-info"><i class="fas fa-info-circle"></i> Semua CPMK sudah memiliki bobot.</div>`;
+    divider.style.display = 'none';
+    return;
+  }
+  
+  divider.style.display = 'block';
+  
+  const approvedCount = aiBobotCpmkSuggestions.filter(s => s.status === 'approved').length;
+  const pendingCount = aiBobotCpmkSuggestions.filter(s => s.status === 'pending').length;
+  const rejectedCount = aiBobotCpmkSuggestions.filter(s => s.status === 'rejected').length;
+  const approvedTotal = aiBobotCpmkSuggestions.filter(s => s.status === 'approved').reduce((sum, s) => sum + s.suggestedBobot, 0);
+  
+  let html = `
+    <div class="alert alert-light border mb-3">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <i class="fas fa-robot text-primary"></i> 
+          <strong>Saran Bobot CPMK dari AI</strong> untuk Mata Kuliah: <strong>${aiBobotCpmkSuggestions[0].matkul}</strong>
+        </div>
+        <div class="d-flex gap-2">
+          <span class="badge bg-success"><i class="fas fa-check"></i> Approved: ${approvedCount}</span>
+          <span class="badge bg-warning text-dark"><i class="fas fa-clock"></i> Pending: ${pendingCount}</span>
+          <span class="badge bg-danger"><i class="fas fa-times"></i> Rejected: ${rejectedCount}</span>
+        </div>
+      </div>
+      <div class="small mt-2">
+        <strong>Total Bobot Approved:</strong> ${approvedTotal.toFixed(2)}% / 100%
+        ${approvedTotal === 100 ? '<span class="badge bg-success ms-2">✓ Valid</span>' : '<span class="badge bg-warning text-dark ms-2">⚠ Belum 100%</span>'}
+      </div>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-sm btn-success" onclick="applyApprovedBobotCpmk()" ${approvedCount === 0 ? 'disabled' : ''}>
+          <i class="fas fa-check-double"></i> Apply Approved (${approvedCount})
+        </button>
+        <button class="btn btn-sm btn-outline-success" onclick="approveAllBobotCpmk()"><i class="fas fa-check"></i> Approve Semua</button>
+        <button class="btn btn-sm btn-outline-secondary" onclick="clearBobotCpmkSuggestions()"><i class="fas fa-times"></i> Tutup</button>
+      </div>
+    </div>
+  `;
+  
+  aiBobotCpmkSuggestions.forEach((s, idx) => {
+    const statusClass = s.status === 'approved' ? 'approved' : s.status === 'rejected' ? 'rejected' : 'pending';
+    const statusIcon = s.status === 'approved' ? 'check-circle text-success' : s.status === 'rejected' ? 'times-circle text-danger' : 'clock text-warning';
+    
+    html += `
+      <div class="bobot-suggestion-item ${statusClass}">
+        <div class="d-flex align-items-center gap-2" style="min-width: 200px;">
+          <i class="fas fa-${statusIcon}"></i>
+          <div>
+            <div class="fw-bold small">${s.cpmk}</div>
+            <div class="text-muted" style="font-size: 0.75rem;">${s.cpmkDesc.substring(0, 50)}...</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3 flex-grow-1">
+          <div class="bobot-bar"><div class="bobot-bar-fill" style="width: ${s.suggestedBobot}%"></div></div>
+          <div class="fw-bold" style="min-width: 60px;">${s.suggestedBobot}%</div>
+        </div>
+        <div class="d-flex gap-1">
+          ${s.status !== 'approved' ? `<button class="btn btn-sm btn-success" onclick="approveBobotCpmk(${idx})" title="Approve"><i class="fas fa-check"></i></button>` : ''}
+          ${s.status !== 'rejected' ? `<button class="btn btn-sm btn-outline-danger" onclick="rejectBobotCpmk(${idx})" title="Reject"><i class="fas fa-times"></i></button>` : ''}
+          ${s.status === 'rejected' ? `<button class="btn btn-sm btn-outline-secondary" onclick="resetBobotCpmk(${idx})" title="Reset"><i class="fas fa-undo"></i></button>` : ''}
+        </div>
+      </div>
+    `;
+  });
+  
+  resultsDiv.innerHTML = html;
+}
+
+function approveBobotCpmk(idx) {
+  aiBobotCpmkSuggestions[idx].status = 'approved';
+  renderBobotCpmkSuggestions();
+}
+
+function rejectBobotCpmk(idx) {
+  aiBobotCpmkSuggestions[idx].status = 'rejected';
+  renderBobotCpmkSuggestions();
+}
+
+function resetBobotCpmk(idx) {
+  aiBobotCpmkSuggestions[idx].status = 'pending';
+  renderBobotCpmkSuggestions();
+}
+
+function approveAllBobotCpmk() {
+  aiBobotCpmkSuggestions.forEach(s => s.status = 'approved');
+  renderBobotCpmkSuggestions();
+  showToast('Semua saran di-approve', 'success');
+}
+
+function applyApprovedBobotCpmk() {
+  const approved = aiBobotCpmkSuggestions.filter(s => s.status === 'approved');
+  if (approved.length === 0) return showToast('Tidak ada saran yang di-approve', 'warning');
+  
+  const totalBobot = approved.reduce((sum, s) => sum + s.suggestedBobot, 0);
+  if (Math.abs(totalBobot - 100) > 0.5) {
+    if (!confirm(`Total bobot approved (${totalBobot.toFixed(2)}%) tidak sama dengan 100%. Tetap lanjutkan?`)) return;
+  }
+  
+  let count = 0;
+  approved.forEach(s => {
+    if (!DB.bobotCpmk.some(b => b.matkul === s.matkul && b.cpmk === s.cpmk)) {
+      DB.bobotCpmk.push({
+        id: Date.now() + Math.random(),
+        matkul: s.matkul, cpmk: s.cpmk, bobot: s.suggestedBobot, source: 'AI'
+      });
+      count++;
+    }
+  });
+  
+  // Remove applied from suggestions
+  aiBobotCpmkSuggestions = aiBobotCpmkSuggestions.filter(s => s.status !== 'approved');
+  
+  renderBobotCpmk(); renderBobotCpmkSuggestions(); updateBobotCpmkTotal(); updateSelects();
+  showToast(`${count} bobot CPMK berhasil ditambahkan dari AI`, 'success');
+}
+
+function clearBobotCpmkSuggestions() {
+  document.getElementById('aiBobotCpmkResults').innerHTML = '';
+  document.getElementById('bobotCpmkDivider').style.display = 'none';
+  aiBobotCpmkSuggestions = [];
+}
+
+// ============================================================
+// SUB CPMK CRUD WITH AI DESCRIPTION
+// ============================================================
+function addSubCpmk() {
+  const cpmk = document.getElementById('subCpmkCpmk').value;
+  const kode = document.getElementById('subCpmkKode').value.trim();
+  const deskripsi = document.getElementById('subCpmkDeskripsi').value.trim();
+  if (!cpmk || !kode || !deskripsi) return showToast('Sub CPMK wajib diisi', 'danger');
+  
+  const source = document.getElementById('subCpmkDeskripsi').dataset.source || 'Manual';
+  DB.subCpmk.push({ id: Date.now(), cpmk, kode, deskripsi, source });
+  document.getElementById('subCpmkKode').value = '';
+  document.getElementById('subCpmkDeskripsi').value = '';
+  document.getElementById('subCpmkDeskripsi').dataset.source = 'Manual';
+  document.getElementById('subCpmkAiSuggestions').innerHTML = '';
+  renderSubCpmk(); updateSelects();
+  showToast('Sub CPMK berhasil ditambahkan');
+}
+
+function renderSubCpmk() {
+  document.getElementById('tblSubCpmk').innerHTML = DB.subCpmk.map((s, i) => {
+    const sourceBadge = s.source === 'AI'
+      ? '<span class="badge" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;"><i class="fas fa-robot"></i> AI</span>'
+      : '<span class="badge bg-secondary">Manual</span>';
+    return `<tr><td>${i+1}</td><td>${s.kode}</td><td>${s.deskripsi}</td><td>${s.cpmk}</td><td>${sourceBadge}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('subCpmk',${s.id})"><i class="fas fa-trash"></i></button></td></tr>`;
+  }).join('');
+}
+
+function updateSubCpmkAiContext() {
+  // Reset AI suggestions when CPMK changes
+  document.getElementById('subCpmkAiSuggestions').innerHTML = '';
+  document.getElementById('subCpmkDeskripsi').dataset.source = 'Manual';
+}
+
+// Sub CPMK Description Templates
+const SUBCPMK_TEMPLATES = {
+  'C1-Mengingat': [
+    'Mahasiswa mampu menyebutkan {topik} dengan benar',
+    'Mahasiswa mampu mengidentifikasi {topik} secara tepat',
+    'Mahasiswa mampu mendefinisikan konsep {topik}',
+    'Mahasiswa mampu menghafal {topik} dengan baik'
+  ],
+  'C2-Memahami': [
+    'Mahasiswa mampu menjelaskan {topik} secara komprehensif',
+    'Mahasiswa mampu menguraikan konsep {topik} dengan sistematis',
+    'Mahasiswa mampu mendeskripsikan {topik} secara jelas',
+    'Mahasiswa mampu mengklasifikasi {topik} berdasarkan kriteria yang tepat'
+  ],
+  'C3-Menerapkan': [
+    'Mahasiswa mampu menerapkan konsep {topik} dalam kasus nyata',
+    'Mahasiswa mampu menggunakan {topik} untuk menyelesaikan masalah',
+    'Mahasiswa mampu mendemonstrasikan {topik} dengan benar',
+    'Mahasiswa mampu menghitung {topik} sesuai prosedur'
+  ],
+  'C4-Menganalisis': [
+    'Mahasiswa mampu menganalisis {topik} secara kritis',
+    'Mahasiswa mampu membandingkan berbagai aspek {topik}',
+    'Mahasiswa mampu menelaah hubungan antar konsep {topik}',
+    'Mahasiswa mampu menginvestigasi {topik} secara mendalam'
+  ],
+  'C5-Mengevaluasi': [
+    'Mahasiswa mampu mengevaluasi kualitas {topik} berdasarkan kriteria',
+    'Mahasiswa mampu mengkritisi {topik} secara konstruktif',
+    'Mahasiswa mampu menilai efektivitas {topik}',
+    'Mahasiswa mampu mengargumentasikan pandangan tentang {topik}'
+  ],
+  'C6-Mencipta': [
+    'Mahasiswa mampu merancang {topik} yang inovatif',
+    'Mahasiswa mampu mengembangkan {topik} secara kreatif',
+    'Mahasiswa mampu menyusun {topik} secara sistematis',
+    'Mahasiswa mampu menciptakan solusi {topik} yang orisinal'
+  ]
+};
+
+function generateSubCpmkDescription() {
+  const cpmkKode = document.getElementById('subCpmkCpmk').value;
+  if (!cpmkKode) return showToast('Pilih CPMK Induk terlebih dahulu', 'danger');
+  
+  const cpmk = DB.cpmk.find(c => c.kode === cpmkKode);
+  if (!cpmk) return showToast('CPMK tidak ditemukan', 'danger');
+  
+  const btn = document.getElementById('btnGenSubCpmk');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Generating...';
+  
+  setTimeout(() => {
+    // Determine bloom level from CPMK
+    const bloomLevel = cpmk.bloomLevel || 'C2-Memahami';
+    const templates = SUBCPMK_TEMPLATES[bloomLevel] || SUBCPMK_TEMPLATES['C2-Memahami'];
+    
+    // Extract topic from CPMK description
+    let topic = 'konsep kajian';
+    const desc = cpmk.deskripsi;
+    // Simple topic extraction
+    const topicKeywords = ['Al-Quran', 'hadits', 'akidah', 'akhlak', 'fikih', 'pembelajaran', 'RPP', 'metode', 'evaluasi', 'media', 'konsep', 'teori'];
+    for (const kw of topicKeywords) {
+      if (desc.toLowerCase().includes(kw.toLowerCase())) {
+        topic = kw;
+        break;
+      }
+    }
+    
+    // Generate 3-4 suggestions
+    const suggestions = [];
+    const usedTemplates = new Set();
+    const count = Math.min(4, templates.length);
+    
+    while (suggestions.length < count) {
+      const idx = Math.floor(Math.random() * templates.length);
+      if (usedTemplates.has(idx)) continue;
+      usedTemplates.add(idx);
+      suggestions.push(templates[idx].replace('{topik}', topic));
+    }
+    
+    // Render suggestions
+    const sugDiv = document.getElementById('subCpmkAiSuggestions');
+    sugDiv.innerHTML = `
+      <div class="border rounded p-2 bg-light">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <small class="fw-bold"><i class="fas fa-robot text-primary"></i> Pilih Saran AI:</small>
+          <button class="btn btn-sm btn-outline-secondary" onclick="clearSubCpmkSuggestions()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="d-flex flex-column gap-1">
+          ${suggestions.map((s, i) => `
+            <button class="btn btn-sm btn-outline-primary text-start" onclick="useSubCpmkSuggestion('${s.replace(/'/g, "\\'")}')" style="font-size: 0.8rem;">
+              <i class="fas fa-check-circle"></i> ${s}
+            </button>
+          `).join('')}
+        </div>
+        <small class="text-muted mt-2 d-block">
+          <i class="fas fa-info-circle"></i> Berdasarkan level Bloom ${bloomLevel} dari CPMK ${cpmkKode}
+        </small>
+      </div>
+    `;
+    
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-robot"></i> Generate AI';
+  }, 800);
+}
+
+function useSubCpmkSuggestion(text) {
+  document.getElementById('subCpmkDeskripsi').value = text;
+  document.getElementById('subCpmkDeskripsi').dataset.source = 'AI';
+  document.getElementById('subCpmkAiSuggestions').innerHTML = `
+    <div class="alert alert-success py-2 small mb-0">
+      <i class="fas fa-check-circle"></i> Saran AI digunakan. Anda dapat mengedit deskripsi sebelum menyimpan.
+    </div>
+  `;
+  showToast('Saran AI diterapkan ke deskripsi', 'success');
+}
+
+function clearSubCpmkSuggestions() {
+  document.getElementById('subCpmkAiSuggestions').innerHTML = '';
+}
+
+// ============================================================
+// INSTRUMEN CRUD
+// ============================================================
+function addInstrumen() {
+  const kode = document.getElementById('insKode').value.trim();
+  const nama = document.getElementById('insNama').value.trim();
+  const subCpmk = document.getElementById('insSubCpmk').value;
+  if (!kode || !nama) return showToast('Instrumen wajib diisi', 'danger');
+  DB.instrumen.push({ id: Date.now(), kode, nama, subCpmk });
+  document.getElementById('insKode').value = ''; document.getElementById('insNama').value = '';
+  renderInstrumen(); updateSelects();
+  showToast('Instrumen berhasil ditambahkan');
+}
+function renderInstrumen() {
+  document.getElementById('tblInstrumen').innerHTML = DB.instrumen.map((ins, i) => `
+    <tr><td>${i+1}</td><td>${ins.kode}</td><td>${ins.nama}</td><td>${ins.subCpmk}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('instrumen',${ins.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+// ============================================================
+// BOBOT INSTRUMEN CRUD WITH AI
+// ============================================================
+function addBobotInstrumen() {
+  const instrumen = document.getElementById('bobotInsInstrumen').value;
+  const bobot = parseFloat(document.getElementById('bobotInsNilai').value);
+  if (!instrumen || isNaN(bobot)) return showToast('Bobot instrumen wajib diisi', 'danger');
+  DB.bobotInstrumen.push({ id: Date.now(), instrumen, bobot, source: 'Manual' });
+  document.getElementById('bobotInsNilai').value = '';
+  renderBobotInstrumen(); updateBobotInsTotal();
+  showToast('Bobot instrumen berhasil ditambahkan');
+}
+
+function renderBobotInstrumen() {
+  document.getElementById('tblBobotInstrumen').innerHTML = DB.bobotInstrumen.map((b, i) => {
+    const sourceBadge = b.source === 'AI'
+      ? '<span class="badge" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;"><i class="fas fa-robot"></i> AI</span>'
+      : '<span class="badge bg-secondary">Manual</span>';
+    return `<tr><td>${i+1}</td><td>${b.instrumen}</td><td>${b.bobot}%</td><td>${sourceBadge}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('bobotInstrumen',${b.id})"><i class="fas fa-trash"></i></button></td></tr>`;
+  }).join('');
+}
+
+function updateBobotInsTotal() {
+  const total = DB.bobotInstrumen.reduce((s, b) => s + b.bobot, 0);
+  document.getElementById('totalBobotIns').textContent = total.toFixed(2);
+}
+
+// AI Bobot Instrumen Suggestion
+function generateBobotInsSuggestion() {
+  if (DB.instrumen.length === 0) return showToast('Data instrumen kosong', 'danger');
+  
+  const existingBobot = DB.bobotInstrumen.map(b => b.instrumen);
+  const unsassigned = DB.instrumen.filter(i => !existingBobot.includes(i.kode));
+  
+  if (unsassigned.length === 0) {
+    if (!confirm('Semua instrumen sudah memiliki bobot. Generate ulang semua?')) return;
+    // Clear existing for regeneration
+    DB.bobotInstrumen = [];
+  }
+  
+  const resultsDiv = document.getElementById('aiBobotInsResults');
+  resultsDiv.innerHTML = `<div class="ai-loading-overlay"><div class="spinner-ai spinner-dark" style="width: 40px; height: 40px;"></div><div class="text-center"><strong>AI sedang menganalisis instrumen...</strong></div></div>`;
+  
+  setTimeout(() => {
+    aiBobotInsSuggestions = [];
+    
+    // Standard bobot distribution based on instrument type
+    const instrumentWeights = {
+      'UTS': 25, 'UAS': 30, 'Tugas': 20, 'Kuis': 10, 'Proyek': 25,
+      'Praktikum': 30, 'Presentasi': 15, 'Partisipasi': 10, 'Portofolio': 20
+    };
+    
+    const instruments = DB.instrumen;
+    let totalWeight = 0;
+    const suggestions = [];
+    
+    instruments.forEach(ins => {
+      let baseWeight = instrumentWeights[ins.nama] || 15;
+      
+      // Adjust based on sub-CPMK complexity
+      const subCpmk = DB.subCpmk.find(s => s.kode === ins.subCpmk);
+      if (subCpmk) {
+        const cpmk = DB.cpmk.find(c => c.kode === subCpmk.cpmk);
+        if (cpmk && cpmk.bloomLevel) {
+          const level = BLOOM_TAXONOMY[cpmk.bloomLevel]?.level || 3;
+          if (level >= 5) baseWeight *= 1.2;
+          else if (level <= 2) baseWeight *= 0.8;
+        }
+      }
+      
+      totalWeight += baseWeight;
+      suggestions.push({
+        instrumen: ins.kode, insName: ins.nama,
+        suggestedBobot: baseWeight, status: 'pending',
+        reasons: [`Bobot standar untuk ${ins.nama}`, 'Disesuaikan dengan kompleksitas Sub CPMK']
+      });
+    });
+    
+    // Normalize to 100%
+    if (totalWeight > 0) {
+      const factor = 100 / totalWeight;
+      suggestions.forEach(s => {
+        s.suggestedBobot = Math.round(s.suggestedBobot * factor * 100) / 100;
+      });
+      const newTotal = suggestions.reduce((sum, s) => sum + s.suggestedBobot, 0);
+      if (Math.abs(newTotal - 100) > 0.01 && suggestions.length > 0) {
+        suggestions[0].suggestedBobot += (100 - newTotal);
+        suggestions[0].suggestedBobot = Math.round(suggestions[0].suggestedBobot * 100) / 100;
+      }
+    }
+    
+    aiBobotInsSuggestions = suggestions;
+    renderBobotInsSuggestions();
+  }, 1000);
+}
+
+function renderBobotInsSuggestions() {
+  const resultsDiv = document.getElementById('aiBobotInsResults');
+  const divider = document.getElementById('bobotInsDivider');
+  
+  if (aiBobotInsSuggestions.length === 0) {
+    resultsDiv.innerHTML = `<div class="alert alert-info"><i class="fas fa-info-circle"></i> Tidak ada saran.</div>`;
+    divider.style.display = 'none';
+    return;
+  }
+  
+  divider.style.display = 'block';
+  
+  const approvedCount = aiBobotInsSuggestions.filter(s => s.status === 'approved').length;
+  const pendingCount = aiBobotInsSuggestions.filter(s => s.status === 'pending').length;
+  const rejectedCount = aiBobotInsSuggestions.filter(s => s.status === 'rejected').length;
+  const approvedTotal = aiBobotInsSuggestions.filter(s => s.status === 'approved').reduce((sum, s) => sum + s.suggestedBobot, 0);
+  
+  let html = `
+    <div class="alert alert-light border mb-3">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <i class="fas fa-robot text-primary"></i> 
+          <strong>Saran Bobot Instrumen dari AI</strong>
+        </div>
+        <div class="d-flex gap-2">
+          <span class="badge bg-success"><i class="fas fa-check"></i> Approved: ${approvedCount}</span>
+          <span class="badge bg-warning text-dark"><i class="fas fa-clock"></i> Pending: ${pendingCount}</span>
+          <span class="badge bg-danger"><i class="fas fa-times"></i> Rejected: ${rejectedCount}</span>
+        </div>
+      </div>
+      <div class="small mt-2">
+        <strong>Total Bobot Approved:</strong> ${approvedTotal.toFixed(2)}% / 100%
+        ${Math.abs(approvedTotal - 100) < 0.5 && approvedCount > 0 ? '<span class="badge bg-success ms-2">✓ Valid</span>' : ''}
+      </div>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-sm btn-success" onclick="applyApprovedBobotIns()" ${approvedCount === 0 ? 'disabled' : ''}>
+          <i class="fas fa-check-double"></i> Apply Approved (${approvedCount})
+        </button>
+        <button class="btn btn-sm btn-outline-success" onclick="approveAllBobotIns()"><i class="fas fa-check"></i> Approve Semua</button>
+        <button class="btn btn-sm btn-outline-secondary" onclick="clearBobotInsSuggestions()"><i class="fas fa-times"></i> Tutup</button>
+      </div>
+    </div>
+  `;
+  
+  aiBobotInsSuggestions.forEach((s, idx) => {
+    const statusClass = s.status === 'approved' ? 'approved' : s.status === 'rejected' ? 'rejected' : 'pending';
+    const statusIcon = s.status === 'approved' ? 'check-circle text-success' : s.status === 'rejected' ? 'times-circle text-danger' : 'clock text-warning';
+    
+    html += `
+      <div class="bobot-suggestion-item ${statusClass}">
+        <div class="d-flex align-items-center gap-2" style="min-width: 200px;">
+          <i class="fas fa-${statusIcon}"></i>
+          <div>
+            <div class="fw-bold small">${s.instrumen} - ${s.insName}</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3 flex-grow-1">
+          <div class="bobot-bar"><div class="bobot-bar-fill" style="width: ${s.suggestedBobot}%"></div></div>
+          <div class="fw-bold" style="min-width: 60px;">${s.suggestedBobot}%</div>
+        </div>
+        <div class="d-flex gap-1">
+          ${s.status !== 'approved' ? `<button class="btn btn-sm btn-success" onclick="approveBobotIns(${idx})" title="Approve"><i class="fas fa-check"></i></button>` : ''}
+          ${s.status !== 'rejected' ? `<button class="btn btn-sm btn-outline-danger" onclick="rejectBobotIns(${idx})" title="Reject"><i class="fas fa-times"></i></button>` : ''}
+          ${s.status === 'rejected' ? `<button class="btn btn-sm btn-outline-secondary" onclick="resetBobotIns(${idx})" title="Reset"><i class="fas fa-undo"></i></button>` : ''}
+        </div>
+      </div>
+    `;
+  });
+  
+  resultsDiv.innerHTML = html;
+}
+
+function approveBobotIns(idx) { aiBobotInsSuggestions[idx].status = 'approved'; renderBobotInsSuggestions(); }
+function rejectBobotIns(idx) { aiBobotInsSuggestions[idx].status = 'rejected'; renderBobotInsSuggestions(); }
+function resetBobotIns(idx) { aiBobotInsSuggestions[idx].status = 'pending'; renderBobotInsSuggestions(); }
+
+function approveAllBobotIns() {
+  aiBobotInsSuggestions.forEach(s => s.status = 'approved');
+  renderBobotInsSuggestions();
+  showToast('Semua saran di-approve', 'success');
+}
+
+function applyApprovedBobotIns() {
+  const approved = aiBobotInsSuggestions.filter(s => s.status === 'approved');
+  if (approved.length === 0) return showToast('Tidak ada saran yang di-approve', 'warning');
+  
+  let count = 0;
+  approved.forEach(s => {
+    if (!DB.bobotInstrumen.some(b => b.instrumen === s.instrumen)) {
+      DB.bobotInstrumen.push({
+        id: Date.now() + Math.random(),
+        instrumen: s.instrumen, bobot: s.suggestedBobot, source: 'AI'
+      });
+      count++;
+    }
+  });
+  
+  aiBobotInsSuggestions = aiBobotInsSuggestions.filter(s => s.status !== 'approved');
+  renderBobotInstrumen(); renderBobotInsSuggestions(); updateBobotInsTotal(); updateSelects();
+  showToast(`${count} bobot instrumen berhasil ditambahkan dari AI`, 'success');
+}
+
+function clearBobotInsSuggestions() {
+  document.getElementById('aiBobotInsResults').innerHTML = '';
+  document.getElementById('bobotInsDivider').style.display = 'none';
+  aiBobotInsSuggestions = [];
+}
+
+// ============================================================
+// NILAI CRUD WITH FILE UPLOAD
+// ============================================================
+function addNilai() {
+  const mhs = document.getElementById('nilaiMhs').value;
+  const ins = document.getElementById('nilaiIns').value;
+  const nilai = parseFloat(document.getElementById('nilaiNilai').value);
+  if (!mhs || !ins || isNaN(nilai)) return showToast('Nilai wajib diisi', 'danger');
+  if (nilai < 0 || nilai > 100) return showToast('Nilai harus antara 0-100', 'danger');
+  DB.nilai.push({ id: Date.now(), mhs, ins, nilai });
+  document.getElementById('nilaiNilai').value = '';
+  renderNilai(); showToast('Nilai berhasil disimpan');
+}
+
+function renderNilai() {
+  document.getElementById('nilaiCount').textContent = DB.nilai.length + ' nilai';
+  document.getElementById('tblNilai').innerHTML = DB.nilai.map((n, i) => `
+    <tr><td>${i+1}</td><td>${n.mhs}</td><td>${n.ins}</td><td>${n.nilai}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('nilai',${n.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+// ============================================================
+// FILE UPLOAD FUNCTIONS
+// ============================================================
+function downloadTemplate() {
+  // Create template data
+  const templateData = [
+    { NPM: '2022001', 'Nama Mahasiswa': 'Abdullah Rahman', Instrumen: 'INS-01', Nilai: 82 },
+    { NPM: '2022001', 'Nama Mahasiswa': 'Abdullah Rahman', Instrumen: 'INS-02', Nilai: 78 },
+    { NPM: '2022002', 'Nama Mahasiswa': 'Fatimah Azzahra', Instrumen: 'INS-01', Nilai: 88 },
+    { NPM: '2022002', 'Nama Mahasiswa': 'Fatimah Azzahra', Instrumen: 'INS-02', Nilai: 90 }
+  ];
+  
+  const ws = XLSX.utils.json_to_sheet(templateData);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Template Nilai');
+  XLSX.writeFile(wb, 'Template_Nilai_Mahasiswa.xlsx');
+  showToast('Template berhasil didownload', 'success');
+}
+
+// Setup drag and drop
+document.addEventListener('DOMContentLoaded', function() {
+  const uploadArea = document.getElementById('uploadArea');
+  if (uploadArea) {
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.classList.add('dragover');
+    });
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.classList.remove('dragover');
+    });
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.classList.remove('dragover');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) handleFile(files[0]);
+    });
+  }
+});
+
+function handleFileUpload(event) {
+  const file = event.target.files[0];
+  if (file) handleFile(file);
+}
+
+function handleFile(file) {
+  const validTypes = [
+    'text/csv',
+    'application/vnd.ms-excel',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  ];
+  const ext = file.name.split('.').pop().toLowerCase();
+  
+  if (!['csv', 'xls', 'xlsx'].includes(ext)) {
+    return showToast('Format file tidak didukung. Gunakan CSV atau Excel.', 'danger');
+  }
+  
+  document.getElementById('uploadProgress').style.display = 'block';
+  document.getElementById('uploadPreview').style.display = 'none';
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      let data;
+      if (ext === 'csv') {
+        const text = e.target.result;
+        data = parseCSV(text);
+      } else {
+        const dataArray = new Uint8Array(e.target.result);
+        const wb = XLSX.read(dataArray, { type: 'array' });
+        const firstSheet = wb.Sheets[wb.SheetNames[0]];
+        data = XLSX.utils.sheet_to_json(firstSheet);
+      }
+      
+      setTimeout(() => {
+        processUploadedData(data);
+        document.getElementById('uploadProgress').style.display = 'none';
+      }, 800);
+    } catch (err) {
+      document.getElementById('uploadProgress').style.display = 'none';
+      showToast('Error membaca file: ' + err.message, 'danger');
+    }
+  };
+  
+  if (ext === 'csv') reader.readAsText(file);
+  else reader.readAsArrayBuffer(file);
+}
+
+function parseCSV(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  if (lines.length < 2) return [];
+  
+  const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''));
+  const data = [];
+  
+  for (let i = 1; i < lines.length; i++) {
+    const values = lines[i].split(',').map(v => v.trim().replace(/"/g, ''));
+    if (values.length === headers.length) {
+      const row = {};
+      headers.forEach((h, idx) => row[h] = values[idx]);
+      data.push(row);
+    }
+  }
+  return data;
+}
+
+function processUploadedData(data) {
+  uploadPreviewData = [];
+  
+  data.forEach((row, idx) => {
+    // Normalize keys (case-insensitive)
+    const normalizedRow = {};
+    Object.keys(row).forEach(key => {
+      const lowerKey = key.toLowerCase().trim();
+      if (lowerKey.includes('npm') || lowerKey.includes('nim')) normalizedRow.npm = row[key];
+      else if (lowerKey.includes('nama')) normalizedRow.nama = row[key];
+      else if (lowerKey.includes('instrumen')) normalizedRow.instrumen = row[key];
+      else if (lowerKey.includes('nilai')) normalizedRow.nilai = row[key];
+    });
+    
+    const validation = validateUploadRow(normalizedRow, idx + 2); // +2 for header and 1-based
+    uploadPreviewData.push({
+      rowIndex: idx + 2,
+      npm: normalizedRow.npm || '',
+      nama: normalizedRow.nama || '',
+      instrumen: normalizedRow.instrumen || '',
+      nilai: normalizedRow.nilai,
+      ...validation
+    });
+  });
+  
+  renderUploadPreview();
+}
+
+function validateUploadRow(row, rowNumber) {
+  const errors = [];
+  const warnings = [];
+  
+  // Check required fields
+  if (!row.npm || row.npm.toString().trim() === '') errors.push('NPM kosong');
+  if (!row.nama || row.nama.toString().trim() === '') errors.push('Nama kosong');
+  if (!row.instrumen || row.instrumen.toString().trim() === '') errors.push('Instrumen kosong');
+  if (row.nilai === undefined || row.nilai === null || row.nilai === '') errors.push('Nilai kosong');
+  
+  // Check NPM exists
+  if (row.npm && !DB.mahasiswa.some(m => m.nim === row.npm.toString())) {
+    errors.push(`NPM "${row.npm}" tidak terdaftar`);
+  }
+  
+  // Check instrumen exists
+  if (row.instrumen && !DB.instrumen.some(i => i.kode === row.instrumen)) {
+    errors.push(`Instrumen "${row.instrumen}" tidak terdaftar`);
+  }
+  
+  // Check nilai is valid number
+  const nilaiNum = parseFloat(row.nilai);
+  if (!isNaN(nilaiNum)) {
+    if (nilaiNum < 0 || nilaiNum > 100) errors.push('Nilai harus 0-100');
+  } else if (row.nilai !== undefined && row.nilai !== '') {
+    errors.push('Nilai bukan angka');
+  }
+  
+  // Check duplicate
+  if (row.npm && row.instrumen) {
+    if (DB.nilai.some(n => n.mhs === row.npm.toString() && n.ins === row.instrumen)) {
+      warnings.push('Data nilai sudah ada (akan di-skip)');
+    }
+  }
+  
+  let status = 'valid';
+  let statusIcon = 'valid';
+  let keterangan = 'Siap di-import';
+  
+  if (errors.length > 0) {
+    status = 'invalid';
+    statusIcon = 'invalid';
+    keterangan = errors.join('; ');
+  } else if (warnings.length > 0) {
+    status = 'warning';
+    statusIcon = 'warning';
+    keterangan = warnings.join('; ');
+  }
+  
+  return { status, statusIcon, keterangan };
+}
+
+function renderUploadPreview() {
+  const tbody = document.getElementById('previewTableBody');
+  const validCount = uploadPreviewData.filter(d => d.status === 'valid' || d.status === 'warning').length;
+  const invalidCount = uploadPreviewData.filter(d => d.status === 'invalid').length;
+  
+  tbody.innerHTML = uploadPreviewData.map(d => {
+    const rowClass = d.status === 'valid' ? 'preview-row-valid' : d.status === 'invalid' ? 'preview-row-invalid' : '';
+    const iconClass = d.statusIcon;
+    const icon = d.status === 'valid' ? 'check' : d.status === 'invalid' ? 'times' : 'exclamation';
+    
+    return `
+      <tr class="${rowClass}">
+        <td><span class="status-icon ${iconClass}"><i class="fas fa-${icon}"></i></span></td>
+        <td>${d.rowIndex}</td>
+        <td>${d.npm}</td>
+        <td>${d.nama}</td>
+        <td>${d.instrumen}</td>
+        <td>${d.nilai}</td>
+        <td><small class="${d.status === 'invalid' ? 'text-danger' : d.status === 'warning' ? 'text-warning' : 'text-success'}">${d.keterangan}</small></td>
+      </tr>
+    `;
+  }).join('');
+  
+  document.getElementById('previewTotal').textContent = uploadPreviewData.length;
+  document.getElementById('previewValid').textContent = validCount;
+  document.getElementById('previewInvalid').textContent = invalidCount;
+  document.getElementById('previewValidCount').textContent = validCount + ' valid';
+  document.getElementById('previewInvalidCount').textContent = invalidCount + ' invalid';
+  
+  document.getElementById('uploadPreview').style.display = 'block';
+  document.getElementById('btnConfirmUpload').disabled = validCount === 0;
+}
+
+function confirmUpload() {
+  const validData = uploadPreviewData.filter(d => d.status === 'valid' || d.status === 'warning');
+  
+  if (validData.length === 0) {
+    return showToast('Tidak ada data valid untuk di-import', 'danger');
+  }
+  
+  if (!confirm(`Import ${validData.length} data nilai? Data invalid akan di-skip.`)) return;
+  
+  let imported = 0, skipped = 0;
+  validData.forEach(d => {
+    // Skip if already exists (for warning status)
+    if (DB.nilai.some(n => n.mhs === d.npm.toString() && n.ins === d.instrumen)) {
+      skipped++;
+      return;
+    }
+    
+    DB.nilai.push({
+      id: Date.now() + Math.random(),
+      mhs: d.npm.toString(),
+      ins: d.instrumen,
+      nilai: parseFloat(d.nilai)
+    });
+    imported++;
+  });
+  
+  renderNilai();
+  clearUpload();
+  showToast(`${imported} data berhasil di-import${skipped > 0 ? `, ${skipped} data di-skip (duplikat)` : ''}`, 'success');
+  
+  // Switch to manual input tab
+  const manualTab = document.querySelector('a[href="#tabInputManual"]');
+  if (manualTab) new bootstrap.Tab(manualTab).show();
+}
+
+function clearUpload() {
+  uploadPreviewData = [];
+  document.getElementById('uploadPreview').style.display = 'none';
+  document.getElementById('uploadProgress').style.display = 'none';
+  document.getElementById('fileInput').value = '';
+}
+
+// ============================================================
+// TARGET
+// ============================================================
+function addTarget() {
+  const cpl = document.getElementById('targetCpl').value;
+  const nilai = parseFloat(document.getElementById('targetNilai').value);
+  if (!cpl || isNaN(nilai)) return showToast('Target wajib diisi', 'danger');
+  DB.target = DB.target.filter(t => t.cpl !== cpl);
+  DB.target.push({ id: Date.now(), cpl, nilai });
+  renderTarget(); showToast('Target CPL berhasil disimpan');
+}
+function renderTarget() {
+  document.getElementById('tblTarget').innerHTML = DB.target.map((t, i) => `
+    <tr><td>${i+1}</td><td>${t.cpl}</td><td>${t.nilai}%</td>
+    <td><button class="btn btn-sm btn-danger" onclick="deleteItem('target',${t.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+function deleteItem(collection, id) {
+  DB[collection] = DB[collection].filter(item => item.id !== id);
+  renderAll(); updateSelects();
+  showToast('Data berhasil dihapus', 'info');
+}
+
+function renderAll() {
+  renderTahunAkademik(); renderSemester(); renderFakultas(); renderProdi();
+  renderKurikulum(); renderMataKuliah(); renderDosen(); renderKelas();
+  renderMahasiswa(); renderCPL(); renderCPMK(); renderPemetaan();
+  renderBobotCpmk(); renderSubCpmk(); renderInstrumen();
+  renderBobotInstrumen(); renderNilai(); renderTarget();
+}
+
+// ============================================================
+// UPDATE SELECTS
+// ============================================================
+function updateSelects() {
+  const setOptions = (id, items, labelFn, valueFn) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const current = el.value;
+    el.innerHTML = '<option value="">Pilih...</option>' + items.map(i => `<option value="${valueFn(i)}">${labelFn(i)}</option>`).join('');
+    el.value = current;
+  };
+  
+  setOptions('semTA', DB.tahunAkademik, t => t.tahun, t => t.tahun);
+  setOptions('prodiFakultas', DB.fakultas, f => f.nama, f => f.nama);
+  setOptions('kurProdi', DB.prodi, p => `${p.kode} - ${p.nama}`, p => p.kode);
+  setOptions('dosProdi', DB.prodi, p => `${p.kode} - ${p.nama}`, p => p.kode);
+  setOptions('cpmkMatkul', DB.mataKuliah, m => `${m.kode} - ${m.nama}`, m => m.kode);
+  setOptions('kelMatkul', DB.mataKuliah, m => `${m.kode} - ${m.nama}`, m => m.kode);
+  setOptions('filterMatkul', DB.mataKuliah, m => `${m.kode} - ${m.nama}`, m => m.kode);
+  setOptions('bobotCpmkMatkul', DB.mataKuliah, m => `${m.kode} - ${m.nama}`, m => m.kode);
+  setOptions('kelDosen', DB.dosen, d => d.nama, d => d.nama);
+  setOptions('filterDosen', DB.dosen, d => d.nama, d => d.nama);
+  setOptions('mhsKelas', DB.kelas, k => k.nama, k => k.nama);
+  setOptions('filterKelas', DB.kelas, k => k.nama, k => k.nama);
+  setOptions('mapCpl', DB.cpl, c => `${c.kode} - ${c.deskripsi.substring(0,40)}`, c => c.kode);
+  setOptions('targetCpl', DB.cpl, c => `${c.kode} - ${c.deskripsi.substring(0,40)}`, c => c.kode);
+  setOptions('mapCpmk', DB.cpmk, c => `${c.kode} - ${c.deskripsi.substring(0,30)}`, c => c.kode);
+  setOptions('bobotCpmkCpmk', DB.cpmk, c => `${c.kode} - ${c.deskripsi.substring(0,30)}`, c => c.kode);
+  setOptions('subCpmkCpmk', DB.cpmk, c => `${c.kode} - ${c.deskripsi.substring(0,30)}`, c => c.kode);
+  setOptions('insSubCpmk', DB.subCpmk, s => `${s.kode} - ${s.deskripsi.substring(0,30)}`, s => s.kode);
+  setOptions('bobotInsInstrumen', DB.instrumen, i => `${i.kode} - ${i.nama}`, i => i.kode);
+  setOptions('nilaiIns', DB.instrumen, i => `${i.kode} - ${i.nama}`, i => i.kode);
+  setOptions('nilaiMhs', DB.mahasiswa, m => `${m.nim} - ${m.nama}`, m => m.nim);
+}
+
+// ============================================================
+// OBE CALCULATION ENGINE
+// ============================================================
+function hitungOBE() {
+  if (DB.nilai.length === 0) return showToast('Belum ada data nilai', 'danger');
+  if (DB.bobotInstrumen.length === 0) return showToast('Belum ada bobot instrumen', 'danger');
+  if (DB.bobotCpmk.length === 0) return showToast('Belum ada bobot CPMK', 'danger');
+  
+  DB.hasilPerhitungan = { cpmk: [], ik: [], cpl: [] };
+  
+  DB.mahasiswa.forEach(mhs => {
+    DB.cpmk.forEach(cpmk => {
+      const subCpmkForThis = DB.subCpmk.filter(s => s.cpmk === cpmk.kode);
+      const insForThis = DB.instrumen.filter(i => subCpmkForThis.some(s => s.kode === i.subCpmk));
+      let weightedSum = 0, bobotSum = 0;
+      insForThis.forEach(ins => {
+        const bobot = DB.bobotInstrumen.find(b => b.instrumen === ins.kode);
+        const nilai = DB.nilai.find(n => n.mhs === mhs.nim && n.ins === ins.kode);
+        if (bobot && nilai) { weightedSum += nilai.nilai * bobot.bobot; bobotSum += bobot.bobot; }
+      });
+      const nilaiCpmk = bobotSum > 0 ? weightedSum / bobotSum : 0;
+      DB.hasilPerhitungan.cpmk.push({ nim: mhs.nim, nama: mhs.nama, cpmk: cpmk.kode, nilai: nilaiCpmk });
+    });
+  });
+  
+  DB.mahasiswa.forEach(mhs => {
+    const uniqueMatkul = [...new Set(DB.cpmk.map(c => c.matkul))];
+    uniqueMatkul.forEach(matkul => {
+      const cpmkForMatkul = DB.cpmk.filter(c => c.matkul === matkul);
+      let weightedSum = 0, bobotSum = 0;
+      cpmkForMatkul.forEach(cpmk => {
+        const bobot = DB.bobotCpmk.find(b => b.matkul === matkul && b.cpmk === cpmk.kode);
+        const nilaiCpmk = DB.hasilPerhitungan.cpmk.find(c => c.nim === mhs.nim && c.cpmk === cpmk.kode);
+        if (bobot && nilaiCpmk) { weightedSum += nilaiCpmk.nilai * bobot.bobot; bobotSum += bobot.bobot; }
+      });
+      const ik = bobotSum > 0 ? weightedSum / bobotSum : 0;
+      DB.hasilPerhitungan.ik.push({ nim: mhs.nim, nama: mhs.nama, matkul, nilai: ik });
+    });
+  });
+  
+  DB.mahasiswa.forEach(mhs => {
+    DB.cpl.forEach(cpl => {
+      const pemetaanForCpl = DB.pemetaan.filter(p => p.cpl === cpl.kode);
+      const cpmkForCpl = pemetaanForCpl.map(p => p.cpmk);
+      let totalIk = 0, count = 0;
+      cpmkForCpl.forEach(cpmkKode => {
+        const cpmk = DB.cpmk.find(c => c.kode === cpmkKode);
+        if (cpmk) {
+          const ik = DB.hasilPerhitungan.ik.find(i => i.nim === mhs.nim && i.matkul === cpmk.matkul);
+          if (ik) { totalIk += ik.nilai; count++; }
+        }
+      });
+      const nilaiCpl = count > 0 ? totalIk / count : 0;
+      const target = DB.target.find(t => t.cpl === cpl.kode);
+      const targetNilai = target ? target.nilai : 75;
+      const status = nilaiCpl >= targetNilai ? 'Tercapai' : 'Belum Tercapai';
+      DB.hasilPerhitungan.cpl.push({ nim: mhs.nim, nama: mhs.nama, cpl: cpl.kode, nilai: nilaiCpl, target: targetNilai, status });
+    });
+  });
+  
+  renderHasilPerhitungan();
+  showToast('Perhitungan OBE berhasil dilakukan!', 'success');
+}
+
+function renderHasilPerhitungan() {
+  document.getElementById('tblHasilCpmk').innerHTML = DB.hasilPerhitungan.cpmk.map(c => `
+    <tr><td>${c.nama}</td><td>${c.cpmk}</td><td><strong>${c.nilai.toFixed(2)}</strong></td>
+    <td><span class="status-badge ${c.nilai >= 75 ? 'status-achieved' : 'status-not-achieved'}">${c.nilai >= 75 ? 'Tercapai' : 'Belum'}</span></td></tr>`).join('');
+  document.getElementById('tblHasilIk').innerHTML = DB.hasilPerhitungan.ik.map(i => `
+    <tr><td>${i.nama}</td><td>${i.matkul}</td><td><strong>${i.nilai.toFixed(2)}</strong></td>
+    <td><span class="status-badge ${i.nilai >= 75 ? 'status-achieved' : 'status-not-achieved'}">${i.nilai >= 75 ? 'Tercapai' : 'Belum'}</span></td></tr>`).join('');
+  document.getElementById('tblHasilCpl').innerHTML = DB.hasilPerhitungan.cpl.map(c => `
+    <tr><td>${c.nama}</td><td>${c.cpl}</td><td><strong>${c.nilai.toFixed(2)}</strong></td><td>${c.target}%</td>
+    <td><span class="status-badge ${c.status === 'Tercapai' ? 'status-achieved' : 'status-not-achieved'}">${c.status}</span></td></tr>`).join('');
+  document.getElementById('simulasiContent').innerHTML = `
+    <div class="alert alert-success">
+      <h6><i class="fas fa-check-circle"></i> Perhitungan Berhasil</h6>
+      <ul class="mb-0">
+        <li>Mahasiswa: ${DB.mahasiswa.length} orang</li>
+        <li>Nilai CPMK: ${DB.hasilPerhitungan.cpmk.length} data</li>
+        <li>IK: ${DB.hasilPerhitungan.ik.length} data</li>
+        <li>CPL: ${DB.hasilPerhitungan.cpl.length} data</li>
+      </ul>
+    </div>`;
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function updateDashboard() {
+  document.getElementById('kpi-mahasiswa').textContent = DB.mahasiswa.length;
+  document.getElementById('kpi-matkul').textContent = DB.mataKuliah.length;
+  document.getElementById('kpi-cpl').textContent = DB.cpl.length;
+  document.getElementById('kpi-cpmk').textContent = DB.cpmk.length;
+  
+  const cplResults = DB.hasilPerhitungan.cpl;
+  const totalCpl = cplResults.length;
+  const achieved = cplResults.filter(c => c.status === 'Tercapai').length;
+  const notAchieved = totalCpl - achieved;
+  const avgAchievement = totalCpl > 0 ? cplResults.reduce((s, c) => s + c.nilai, 0) / totalCpl : 0;
+  
+  document.getElementById('kpi-tercapai').textContent = totalCpl > 0 ? ((achieved/totalCpl)*100).toFixed(1) + '%' : '0%';
+  document.getElementById('kpi-belum').textContent = totalCpl > 0 ? ((notAchieved/totalCpl)*100).toFixed(1) + '%' : '0%';
+  document.getElementById('kpi-rerata').textContent = avgAchievement.toFixed(1) + '%';
+  
+  updateRadarChart(); updateBarChart(); updateTrendChart(); updateHeatmap(); updateTop5();
+}
+
+function updateRadarChart() {
+  const ctx = document.getElementById('radarChart');
+  if (!ctx) return;
+  const labels = DB.cpl.map(c => c.kode);
+  const data = DB.cpl.map(cpl => {
+    const results = DB.hasilPerhitungan.cpl.filter(c => c.cpl === cpl.kode);
+    return results.length > 0 ? results.reduce((s, r) => s + r.nilai, 0) / results.length : 0;
+  });
+  const target = DB.cpl.map(cpl => { const t = DB.target.find(tg => tg.cpl === cpl.kode); return t ? t.nilai : 75; });
+  if (radarChart) radarChart.destroy();
+  radarChart = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: labels.length ? labels : ['CPL-1','CPL-2','CPL-3','CPL-4','CPL-5'],
+      datasets: [{
+        label: 'Ketercapaian', data: data.length ? data : [0,0,0,0,0],
+        backgroundColor: 'rgba(13, 110, 253, 0.2)', borderColor: '#0d6efd', borderWidth: 2, pointBackgroundColor: '#0d6efd'
+      }, {
+        label: 'Target', data: target.length ? target : [75,75,75,75,75],
+        backgroundColor: 'rgba(220, 53, 69, 0.1)', borderColor: '#dc3545', borderWidth: 2, borderDash: [5, 5], pointBackgroundColor: '#dc3545'
+      }]
+    },
+    options: { responsive: true, scales: { r: { beginAtZero: true, max: 100 } } }
+  });
+}
+
+function updateBarChart() {
+  const ctx = document.getElementById('barChart');
+  if (!ctx) return;
+  const labels = DB.cpl.map(c => c.kode);
+  const data = DB.cpl.map(cpl => {
+    const results = DB.hasilPerhitungan.cpl.filter(c => c.cpl === cpl.kode);
+    return results.length > 0 ? results.reduce((s, r) => s + r.nilai, 0) / results.length : 0;
+  });
+  const colors = data.map(d => d >= 75 ? '#198754' : '#dc3545');
+  if (barChart) barChart.destroy();
+  barChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels.length ? labels : ['CPL-1','CPL-2','CPL-3','CPL-4','CPL-5'],
+      datasets: [{ label: 'Ketercapaian (%)', data: data.length ? data : [0,0,0,0,0], backgroundColor: colors.length ? colors : Array(5).fill('#dc3545'), borderRadius: 6 }]
+    },
+    options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } }
+  });
+}
+
+function updateTrendChart() {
+  const ctx = document.getElementById('trendChart');
+  if (!ctx) return;
+  if (trendChart) trendChart.destroy();
+  trendChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Sem 6', 'Sem 7', 'Sem 8'],
+      datasets: [{ label: 'Rata-rata Ketercapaian CPL', data: [72, 74, 76, 75, 78, 80, 77, 82], borderColor: '#0d6efd', backgroundColor: 'rgba(13, 110, 253, 0.1)', fill: true, tension: 0.4, pointRadius: 5 }]
+    },
+    options: { responsive: true, scales: { y: { beginAtZero: false, min: 60, max: 100 } } }
+  });
+}
+
+function updateHeatmap() {
+  const container = document.getElementById('heatmapContainer');
+  if (!container) return;
+  const matkul = DB.mataKuliah.length ? DB.mataKuliah.map(m => m.kode) : ['MK1','MK2','MK3','MK4','MK5'];
+  const cpl = DB.cpl.length ? DB.cpl.map(c => c.kode) : ['CPL-1','CPL-2','CPL-3','CPL-4','CPL-5'];
+  let html = '<table class="table table-sm table-bordered mb-0"><thead><tr><th>MK \\ CPL</th>';
+  cpl.forEach(c => html += `<th class="text-center small">${c}</th>`);
+  html += '</tr></thead><tbody>';
+  matkul.forEach(mk => {
+    html += `<tr><td class="small fw-bold">${mk}</td>`;
+    cpl.forEach(() => {
+      const value = Math.floor(Math.random() * 40) + 60;
+      const color = value >= 85 ? '#198754' : value >= 75 ? '#ffc107' : value >= 60 ? '#fd7e14' : '#dc3545';
+      html += `<td><div class="heatmap-cell" style="background:${color};color:white">${value}</div></td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  container.innerHTML = html;
+}
+
+function updateTop5() {
+  const results = DB.hasilPerhitungan.cpl;
+  const cplAvg = DB.cpl.map(cpl => {
+    const cplResults = results.filter(r => r.cpl === cpl.kode);
+    const avg = cplResults.length > 0 ? cplResults.reduce((s, r) => s + r.nilai, 0) / cplResults.length : 0;
+    return { kode: cpl.kode, deskripsi: cpl.deskripsi, avg };
+  }).sort((a, b) => b.avg - a.avg);
+  
+  const best5 = cplAvg.slice(0, 5);
+  const worst5 = cplAvg.slice(-5).reverse();
+  
+  document.getElementById('top5Best').innerHTML = best5.map((c, i) => `
+    <div class="d-flex align-items-center gap-3 mb-2 p-2 rounded bg-success bg-opacity-10">
+      <span class="badge bg-success">${i+1}</span>
+      <div class="flex-grow-1"><div class="fw-bold small">${c.kode}</div><div class="small text-muted">${c.deskripsi.substring(0, 50)}...</div></div>
+      <strong class="text-success">${c.avg.toFixed(1)}%</strong>
+    </div>`).join('') || '<p class="text-muted small">Belum ada data</p>';
+  
+  document.getElementById('top5Worst').innerHTML = worst5.map((c, i) => `
+    <div class="d-flex align-items-center gap-3 mb-2 p-2 rounded bg-danger bg-opacity-10">
+      <span class="badge bg-danger">${i+1}</span>
+      <div class="flex-grow-1"><div class="fw-bold small">${c.kode}</div><div class="small text-muted">${c.deskripsi.substring(0, 50)}...</div></div>
+      <strong class="text-danger">${c.avg.toFixed(1)}%</strong>
+    </div>`).join('') || '<p class="text-muted small">Belum ada data</p>';
+}
+
+// ============================================================
+// REKAP
+// ============================================================
+function updateRekap() {
+  const matkulRekap = DB.mataKuliah.map(mk => {
+    const ikForMk = DB.hasilPerhitungan.ik.filter(i => i.matkul === mk.kode);
+    const avg = ikForMk.length > 0 ? ikForMk.reduce((s, i) => s + i.nilai, 0) / ikForMk.length : 0;
+    const mhsCount = [...new Set(ikForMk.map(i => i.nim))].length;
+    return { mk: mk.nama, mhs: mhsCount, avg, status: avg >= 75 ? 'Tercapai' : 'Belum Tercapai' };
+  });
+  document.getElementById('tblRekapMatkul').innerHTML = matkulRekap.map(r => `
+    <tr><td>${r.mk}</td><td>${r.mhs}</td><td>${r.avg.toFixed(2)}</td><td>${r.avg >= 75 ? '✓' : ''}</td>
+    <td><span class="status-badge ${r.avg >= 75 ? 'status-achieved' : 'status-not-achieved'}">${r.status}</span></td></tr>`).join('') || '<tr><td colspan="5" class="text-center text-muted">Belum ada data</td></tr>';
+  
+  const dosenRekap = DB.dosen.map(d => {
+    const kelasForDosen = DB.kelas.filter(k => k.dosen === d.nama);
+    const mkForDosen = kelasForDosen.map(k => k.matkul);
+    const ikForDosen = DB.hasilPerhitungan.ik.filter(i => mkForDosen.includes(i.matkul));
+    const avg = ikForDosen.length > 0 ? ikForDosen.reduce((s, i) => s + i.nilai, 0) / ikForDosen.length : 0;
+    const mhsCount = [...new Set(ikForDosen.map(i => i.nim))].length;
+    return { dosen: d.nama, mk: mkForDosen.join(', ') || '-', mhs: mhsCount, avg, status: avg >= 75 ? 'Tercapai' : 'Belum Tercapai' };
+  });
+  document.getElementById('tblRekapDosen').innerHTML = dosenRekap.map(r => `
+    <tr><td>${r.dosen}</td><td><small>${r.mk}</small></td><td>${r.mhs}</td><td>${r.avg.toFixed(2)}</td>
+    <td><span class="status-badge ${r.avg >= 75 ? 'status-achieved' : 'status-not-achieved'}">${r.status}</span></td></tr>`).join('') || '<tr><td colspan="5" class="text-center text-muted">Belum ada data</td></tr>';
+  
+  const semRekap = [1,2,3,4,5,6,7,8].map(sem => {
+    const mkForSem = DB.mataKuliah.filter(m => m.sem == sem);
+    const ikForSem = DB.hasilPerhitungan.ik.filter(i => mkForSem.some(m => m.kode === i.matkul));
+    const avg = ikForSem.length > 0 ? ikForSem.reduce((s, i) => s + i.nilai, 0) / ikForSem.length : 0;
+    return { sem: `Semester ${sem}`, mk: mkForSem.length, avg, status: avg >= 75 ? 'Tercapai' : 'Belum Tercapai' };
+  });
+  document.getElementById('tblRekapSemester').innerHTML = semRekap.map(r => `
+    <tr><td>${r.sem}</td><td>${r.mk}</td><td>${r.avg.toFixed(2)}</td>
+    <td><span class="status-badge ${r.avg >= 75 ? 'status-achieved' : 'status-not-achieved'}">${r.status}</span></td></tr>`).join('');
+  
+  const angkatanSet = [...new Set(DB.mahasiswa.map(m => m.angkatan))].filter(a => a);
+  const angkatanRekap = angkatanSet.map(ang => {
+    const mhsForAng = DB.mahasiswa.filter(m => m.angkatan === ang);
+    const cplForAng = DB.hasilPerhitungan.cpl.filter(c => mhsForAng.some(m => m.nim === c.nim));
+    const avg = cplForAng.length > 0 ? cplForAng.reduce((s, c) => s + c.nilai, 0) / cplForAng.length : 0;
+    return { angkatan: ang, mhs: mhsForAng.length, avg, status: avg >= 75 ? 'Tercapai' : 'Belum Tercapai' };
+  });
+  document.getElementById('tblRekapAngkatan').innerHTML = angkatanRekap.map(r => `
+    <tr><td>${r.angkatan}</td><td>${r.mhs}</td><td>${r.avg.toFixed(2)}</td>
+    <td><span class="status-badge ${r.avg >= 75 ? 'status-achieved' : 'status-not-achieved'}">${r.status}</span></td></tr>`).join('') || '<tr><td colspan="4" class="text-center text-muted">Belum ada data</td></tr>';
+  
+  const prodiRekap = DB.prodi.map(p => {
+    const cplForProdi = DB.hasilPerhitungan.cpl;
+    const avg = cplForProdi.length > 0 ? cplForProdi.reduce((s, c) => s + c.nilai, 0) / cplForProdi.length : 0;
+    return { prodi: p.nama, mhs: DB.mahasiswa.length, avg, status: avg >= 75 ? 'Tercapai' : 'Belum Tercapai' };
+  });
+  document.getElementById('tblRekapProdi').innerHTML = prodiRekap.map(r => `
+    <tr><td>${r.prodi}</td><td>${r.mhs}</td><td>${r.avg.toFixed(2)}</td>
+    <td><span class="status-badge ${r.avg >= 75 ? 'status-achieved' : 'status-not-achieved'}">${r.status}</span></td></tr>`).join('') || '<tr><td colspan="4" class="text-center text-muted">Belum ada data</td></tr>';
+}
+
+// ============================================================
+// AI RECOMMENDATIONS
+// ============================================================
+function generateAI() {
+  const resultsDiv = document.getElementById('aiResults');
+  resultsDiv.innerHTML = '<div class="text-center py-4"><div class="spinner-ai"></div><p class="mt-2">AI sedang menganalisis data...</p></div>';
+  setTimeout(() => {
+    const cplResults = DB.hasilPerhitungan.cpl;
+    const lowCpl = cplResults.filter(c => c.nilai < 75);
+    const avgAchievement = cplResults.length > 0 ? cplResults.reduce((s, c) => s + c.nilai, 0) / cplResults.length : 0;
+    const analysis = `
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-brain text-primary"></i> 1. Analisis Penyebab CPL Rendah</h6>
+        <div class="alert alert-warning"><strong>Temuan:</strong> ${lowCpl.length} CPL belum mencapai target. Rata-rata: <strong>${avgAchievement.toFixed(2)}%</strong></div>
+        <ul class="mb-0">${lowCpl.slice(0, 5).map(c => `<li><strong>${c.cpl}</strong>: ${c.nilai.toFixed(2)}%</li>`).join('') || '<li>Tidak ada CPL rendah</li>'}</ul>
+      </div>
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-lightbulb text-success"></i> 2. Rekomendasi Perbaikan</h6>
+        <ul class="small mb-0">
+          <li>Review RPS untuk CPL yang belum tercapai</li>
+          <li>Tambah instrumen penilaian formatif</li>
+          <li>Implementasi remedial teaching</li>
+          <li>Workshop dosen tentang OBE assessment</li>
+        </ul>
+      </div>
+      <div class="form-card fade-in">
+        <h6 class="fw-bold mb-3"><i class="fas fa-tasks text-primary"></i> 3. Rencana Tindak Lanjut</h6>
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered">
+            <thead><tr><th>No</th><th>Aksi</th><th>Penanggung Jawab</th><th>Timeline</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Workshop OBE Assessment</td><td>Kaprodi & Dosen</td><td>Bulan 1</td></tr>
+              <tr><td>2</td><td>Revisi RPS 5 MK prioritas</td><td>Dosen Pengampu</td><td>Bulan 2</td></tr>
+              <tr><td>3</td><td>Implementasi penilaian baru</td><td>Dosen</td><td>Semester depan</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    resultsDiv.innerHTML = analysis;
+    document.getElementById('aiManualEdit').style.display = 'block';
+    showToast('AI Analysis berhasil!', 'success');
+  }, 1500);
+}
+function clearAI() {
+  document.getElementById('aiResults').innerHTML = '';
+  document.getElementById('aiManualEdit').style.display = 'none';
+}
+function saveAIManual() { showToast('Rekomendasi manual disimpan', 'success'); }
+
+// ============================================================
+// EXPORT
+// ============================================================
+function exportData(type) {
+  if (type === 'excel') {
+    const wb = XLSX.utils.book_new();
+    if (DB.mahasiswa.length > 0) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(DB.mahasiswa), 'Mahasiswa');
+    if (DB.hasilPerhitungan.cpl.length > 0) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(DB.hasilPerhitungan.cpl), 'Hasil CPL');
+    if (DB.pemetaan.length > 0) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(DB.pemetaan), 'Pemetaan');
+    XLSX.writeFile(wb, 'SMART_GENERATOR_FAI_UNISMA.xlsx');
+    showToast('Export Excel berhasil', 'success');
+  } else if (type === 'csv') {
+    const csv = DB.hasilPerhitungan.cpl.map(c => `${c.nim},${c.nama},${c.cpl},${c.nilai},${c.target},${c.status}`).join('\n');
+    const blob = new Blob(['NIM,Nama,CPL,Nilai,Target,Status\n' + csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'hasil_cpl.csv'; a.click();
+    showToast('Export CSV berhasil', 'success');
+  } else if (type === 'pdf') {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    doc.setFontSize(16); doc.text('SMART GENERATOR FAI UNISMA MALANG', 14, 20);
+    doc.setFontSize(12); doc.text('Laporan Ketercapaian CPL', 14, 30);
+    doc.setFontSize(10);
+    let y = 45; doc.text('Hasil Perhitungan CPL:', 14, y); y += 10;
+    DB.hasilPerhitungan.cpl.slice(0, 20).forEach(c => {
+      doc.text(`${c.nama} - ${c.cpl}: ${c.nilai.toFixed(2)}% [${c.status}]`, 14, y); y += 7;
+      if (y > 280) { doc.addPage(); y = 20; }
+    });
+    doc.save('Laporan_CPL_FAI_UNISMA.pdf');
+    showToast('Export PDF berhasil', 'success');
+  } else if (type === 'word') {
+    let html = '<html><head><title>Laporan CPL</title></head><body><h1>SMART GENERATOR FAI UNISMA</h1><h2>Laporan CPL</h2><table border="1"><tr><th>Nama</th><th>CPL</th><th>Nilai</th><th>Target</th><th>Status</th></tr>';
+    DB.hasilPerhitungan.cpl.forEach(c => { html += `<tr><td>${c.nama}</td><td>${c.cpl}</td><td>${c.nilai.toFixed(2)}</td><td>${c.target}</td><td>${c.status}</td></tr>`; });
+    html += '</table></body></html>';
+    const blob = new Blob([html], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'Laporan_CPL.doc'; a.click();
+    showToast('Export Word berhasil', 'success');
+  }
+}
+
+// ============================================================
+// SAMPLE DATA
+// ============================================================
+function loadSampleData() {
+  DB.tahunAkademik = [{ id: 1, tahun: '2024/2025', status: 'Aktif' }, { id: 2, tahun: '2023/2024', status: 'Tidak Aktif' }];
+  DB.semester = [{ id: 1, ke: '1', nama: 'Ganjil', ta: '2024/2025' }, { id: 2, ke: '2', nama: 'Genap', ta: '2024/2025' }];
+  DB.fakultas = [{ id: 1, kode: 'FAI', nama: 'Fakultas Agama Islam' }];
+  DB.prodi = [
+    { id: 1, kode: 'PAI', nama: 'Pendidikan Agama Islam', fakultas: 'Fakultas Agama Islam' },
+    { id: 2, kode: 'PBA', nama: 'Pendidikan Bahasa Arab', fakultas: 'Fakultas Agama Islam' }
+  ];
+  DB.kurikulum = [{ id: 1, tahun: '2022', nama: 'Kurikulum Merdeka', prodi: 'PAI' }];
+  DB.mataKuliah = [
+    { id: 1, kode: 'PAI101', nama: 'Al-Quran Hadits', sks: 3, sem: 1 },
+    { id: 2, kode: 'PAI102', nama: 'Akidah Akhlak', sks: 3, sem: 1 },
+    { id: 3, kode: 'PAI201', nama: 'Fikih', sks: 3, sem: 2 },
+    { id: 4, kode: 'PAI301', nama: 'Metodologi Pembelajaran PAI', sks: 3, sem: 3 }
+  ];
+  DB.dosen = [
+    { id: 1, nidn: '0701018001', nama: 'Dr. Ahmad Fauzi, M.Pd.', prodi: 'PAI' },
+    { id: 2, nidn: '0702028002', nama: 'Prof. Siti Aminah, M.Ag.', prodi: 'PAI' }
+  ];
+  DB.kelas = [
+    { id: 1, nama: 'PAI-A', matkul: 'PAI101', dosen: 'Dr. Ahmad Fauzi, M.Pd.' },
+    { id: 2, nama: 'PAI-B', matkul: 'PAI101', dosen: 'Prof. Siti Aminah, M.Ag.' }
+  ];
+  DB.mahasiswa = [
+    { id: 1, nim: '2022001', nama: 'Abdullah Rahman', angkatan: '2022', kelas: 'PAI-A' },
+    { id: 2, nim: '2022002', nama: 'Fatimah Azzahra', angkatan: '2022', kelas: 'PAI-A' },
+    { id: 3, nim: '2022003', nama: 'Umar bin Khattab', angkatan: '2022', kelas: 'PAI-B' },
+    { id: 4, nim: '2023001', nama: 'Khadijah Salsabila', angkatan: '2023', kelas: 'PAI-A' }
+  ];
+  DB.cpl = [
+    { id: 1, kode: 'CPL-01', deskripsi: 'Mampu menunjukkan sikap religius dan berakhlak mulia', kategori: 'Sikap' },
+    { id: 2, kode: 'CPL-02', deskripsi: 'Menguasai konsep teoritis bidang pengetahuan pendidikan Islam', kategori: 'Pengetahuan' },
+    { id: 3, kode: 'CPL-03', deskripsi: 'Mampu mengambil keputusan secara tepat dalam penyelesaian masalah', kategori: 'Keterampilan Umum' },
+    { id: 4, kode: 'CPL-04', deskripsi: 'Mampu merancang pembelajaran PAI yang inovatif', kategori: 'Keterampilan Khusus' }
+  ];
+  DB.cpmk = [
+    { id: 1, kode: 'CPMK-01', deskripsi: 'Mahasiswa mampu memahami konsep Al-Quran dan hadits', matkul: 'PAI101', bloomLevel: 'C2-Memahami', source: 'Manual' },
+    { id: 2, kode: 'CPMK-02', deskripsi: 'Mahasiswa mampu menganalisis ayat-ayat Al-Quran', matkul: 'PAI101', bloomLevel: 'C4-Menganalisis', source: 'Manual' },
+    { id: 3, kode: 'CPMK-03', deskripsi: 'Mahasiswa mampu menjelaskan akidah Islam dengan benar', matkul: 'PAI102', bloomLevel: 'C2-Memahami', source: 'Manual' },
+    { id: 4, kode: 'CPMK-04', deskripsi: 'Mahasiswa mampu menerapkan akhlak mulia dalam kehidupan', matkul: 'PAI102', bloomLevel: 'C3-Menerapkan', source: 'Manual' },
+    { id: 5, kode: 'CPMK-05', deskripsi: 'Mahasiswa mampu merancang RPP PAI yang inovatif', matkul: 'PAI301', bloomLevel: 'C6-Mencipta', source: 'Manual' }
+  ];
+  DB.pemetaan = [
+    { id: 1, cpl: 'CPL-02', cpmk: 'CPMK-01', source: 'Manual' },
+    { id: 2, cpl: 'CPL-01', cpmk: 'CPMK-04', source: 'Manual' }
+  ];
+  DB.bobotCpmk = [
+    { id: 1, matkul: 'PAI101', cpmk: 'CPMK-01', bobot: 50, source: 'Manual' },
+    { id: 2, matkul: 'PAI101', cpmk: 'CPMK-02', bobot: 50, source: 'Manual' },
+    { id: 3, matkul: 'PAI102', cpmk: 'CPMK-03', bobot: 40, source: 'Manual' },
+    { id: 4, matkul: 'PAI102', cpmk: 'CPMK-04', bobot: 60, source: 'Manual' },
+    { id: 5, matkul: 'PAI301', cpmk: 'CPMK-05', bobot: 100, source: 'Manual' }
+  ];
+  DB.subCpmk = [
+    { id: 1, cpmk: 'CPMK-01', kode: 'SCPMK-01', deskripsi: 'Pemahaman tajwid', source: 'Manual' },
+    { id: 2, cpmk: 'CPMK-01', kode: 'SCPMK-02', deskripsi: 'Tafsir ayat pilihan', source: 'Manual' },
+    { id: 3, cpmk: 'CPMK-02', kode: 'SCPMK-03', deskripsi: 'Analisis sanad hadits', source: 'Manual' },
+    { id: 4, cpmk: 'CPMK-03', kode: 'SCPMK-04', deskripsi: 'Rukun iman', source: 'Manual' },
+    { id: 5, cpmk: 'CPMK-05', kode: 'SCPMK-05', deskripsi: 'Komponen RPP', source: 'Manual' }
+  ];
+  DB.instrumen = [
+    { id: 1, kode: 'INS-01', nama: 'UTS', subCpmk: 'SCPMK-01' },
+    { id: 2, kode: 'INS-02', nama: 'UAS', subCpmk: 'SCPMK-02' },
+    { id: 3, kode: 'INS-03', nama: 'Tugas', subCpmk: 'SCPMK-03' },
+    { id: 4, kode: 'INS-04', nama: 'Kuis', subCpmk: 'SCPMK-04' },
+    { id: 5, kode: 'INS-05', nama: 'Proyek', subCpmk: 'SCPMK-05' }
+  ];
+  DB.bobotInstrumen = [
+    { id: 1, instrumen: 'INS-01', bobot: 30, source: 'Manual' },
+    { id: 2, instrumen: 'INS-02', bobot: 40, source: 'Manual' },
+    { id: 3, instrumen: 'INS-03', bobot: 20, source: 'Manual' },
+    { id: 4, instrumen: 'INS-04', bobot: 10, source: 'Manual' },
+    { id: 5, instrumen: 'INS-05', bobot: 100, source: 'Manual' }
+  ];
+  DB.nilai = [
+    { id: 1, mhs: '2022001', ins: 'INS-01', nilai: 82 }, { id: 2, mhs: '2022001', ins: 'INS-02', nilai: 78 },
+    { id: 3, mhs: '2022002', ins: 'INS-01', nilai: 88 }, { id: 4, mhs: '2022002', ins: 'INS-02', nilai: 90 },
+    { id: 5, mhs: '2022003', ins: 'INS-01', nilai: 72 }, { id: 6, mhs: '2022003', ins: 'INS-02', nilai: 75 },
+    { id: 7, mhs: '2023001', ins: 'INS-01', nilai: 79 }, { id: 8, mhs: '2023001', ins: 'INS-02', nilai: 82 }
+  ];
+  DB.target = [
+    { id: 1, cpl: 'CPL-01', nilai: 75 }, { id: 2, cpl: 'CPL-02', nilai: 75 },
+    { id: 3, cpl: 'CPL-03', nilai: 75 }, { id: 4, cpl: 'CPL-04', nilai: 75 }
+  ];
+  
+  renderAll(); updateSelects();
+  setTimeout(() => {
+    hitungOBE();
+    showModule('dashboard', document.querySelector('.nav-item-custom'));
+  }, 500);
+  showToast('Sample data berhasil dimuat!', 'success');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+  renderAll();
+  updateSelects();
+  updateDashboard();
+});
+</script>
+</body>
+</html>
+*/
